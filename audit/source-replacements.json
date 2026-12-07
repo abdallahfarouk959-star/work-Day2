@@ -1,0 +1,326 @@
+[
+  {
+    "deck": "Day 1",
+    "before": "00:00 – 00:35 • Opening &amp; Environment Setup",
+    "after": "Opening &amp; Environment Setup",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "15 minutes of hands-on practice",
+    "after": "Hands-on practice",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "00:35 – 02:00 (85 Mins) • Phase 1",
+    "after": "Phase 1 • Essential HTML tools",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "20-minute break + technical support",
+    "after": "Break &amp; technical support",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "02:00 – 02:20 • 20 Minutes Break",
+    "after": "Break &amp; refresh",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "Start a 20-minute timer",
+    "after": "Start break timer",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "02:20 – 03:50 (90 Mins) • Phase 2",
+    "after": "Phase 2 • Guided hands-on build",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "80-minute HTML5 lab · personalize at each checkpoint",
+    "after": "HTML5 Hands-on Lab • personalize at each checkpoint",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "<span class=\"bdg outline\">15 min</span>",
+    "after": "",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "<span class=\"bdg outline\">20 min</span>",
+    "after": "",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "<span class=\"bdg outline\">25 min</span>",
+    "after": "",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "<span class=\"bdg cyan\">20 min</span>",
+    "after": "",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "03:50 – 04:40 (50 Mins) • Mentoring Checklist",
+    "after": "Mentoring Checklist",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "04:40 – 05:00 • Recap Quiz",
+    "after": "Recap Quiz",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "15 minutes of practice: everyone",
+    "after": "Practice: everyone",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "Start Phase 1 (85 minutes):",
+    "after": "Start Phase 1:",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "Set the timer (T) to 20 minutes.",
+    "after": "Use the presenter timer (T) if needed.",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "Start Phase 2 (90 minutes):",
+    "after": "Start Phase 2:",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "Build a semantic HTML-only portfolio in four checkpoints: 15 minutes for the document and navigation, 20 for the hero, 25 for skills and three projects, and 20 for the contact form and footer.",
+    "after": "Build a semantic HTML-only portfolio in four checkpoints: document and navigation, hero, skills and three projects, then the contact form and footer.",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "50 minutes of individual support:",
+    "after": "Individual support:",
+    "count": 1
+  },
+  {
+    "deck": "Day 1",
+    "before": "20-minute wrap-up:",
+    "after": "Wrap-up:",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "Our five-hour plan",
+    "after": "Session Flow",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "Today's agenda • 300 minutes",
+    "after": "Session Flow",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "20-minute break and technical support",
+    "after": "Break and technical support",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "02:00 → 02:20 • Break &amp; refresh",
+    "after": "Break &amp; refresh",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "<div class=\"break-number\">20<span style=\"font-size:48px;letter-spacing:0\"> min</span></div>",
+    "after": "",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "Start a 20-minute timer",
+    "after": "Start break timer",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "90-minute lab: four styling checkpoints",
+    "after": "Guided CSS lab: four styling checkpoints",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "02:20 → 03:50 • Guided hands-on lab",
+    "after": "Guided Hands-on CSS Lab",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "<span class=\"pill\">20 min</span>",
+    "after": "",
+    "count": 2
+  },
+  {
+    "deck": "Day 2",
+    "before": "<span class=\"pill\">25 min</span>",
+    "after": "",
+    "count": 2
+  },
+  {
+    "deck": "Day 2",
+    "before": "Checkpoint 1 / 4 • 20 minutes",
+    "after": "Checkpoint 1 / 4",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "Checkpoint 2 / 4 • 25 minutes",
+    "after": "Checkpoint 2 / 4",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "Checkpoint 3 / 4 • 25 minutes",
+    "after": "Checkpoint 3 / 4",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "Checkpoint 4 / 4 • 20 minutes",
+    "after": "Checkpoint 4 / 4",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "50 minutes: custom polish and mentor review",
+    "after": "Custom polish and mentor review",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "03:50 → 04:40 • Custom polish &amp; mentoring",
+    "after": "Custom polish &amp; mentoring",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "04:40 → 05:00 • Quick check",
+    "after": "Quick check",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "The six blocks total 300 minutes. Recap and linking take 25 minutes. The 95-minute toolkit is visual and practical. After a 20-minute break, students spend 90 minutes styling, 50 minutes personalizing with mentor help, and 20 minutes reviewing.",
+    "after": "Walk through the session in order: recap and link the stylesheet, learn the CSS toolkit, take a break, complete the guided lab, personalize with mentor help, then review and prepare for Day 3.",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "Allow about 10 minutes in the recap block for creating style.css beside index.html and adding the link inside head.",
+    "after": "In the recap, create style.css beside the existing Day 1 index.html and add the stylesheet link inside head.",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "Start the 20-minute timer.",
+    "after": "Use the presenter timer if needed.",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "Students return at workshop time 02:20 for the guided styling lab.",
+    "after": "Students return for the guided styling lab.",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "Begin the 90-minute guided lab at workshop time 02:20. Checkpoints total 90 minutes: 20 + 25 + 25 + 20.",
+    "after": "Begin the guided lab. Complete the four checkpoints in order.",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "Give students 20 minutes. ",
+    "after": "",
+    "count": 2
+  },
+  {
+    "deck": "Day 2",
+    "before": "Give students 25 minutes. ",
+    "after": "",
+    "count": 2
+  },
+  {
+    "deck": "Day 2",
+    "before": "Use 50 minutes for individual support.",
+    "after": "Use this phase for individual support.",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "Use a few minutes of the final 20-minute wrap-up for these three questions.",
+    "after": "Use these three questions in the wrap-up.",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "Agenda duration strip: 25m, 95m, 20m, 90m, 50m, 20m",
+    "after": "Removed; phase order stays in Session Flow cards",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "<div class=\"agenda-time\"><strong>25m</strong><span>00:00 → 00:25</span></div>",
+    "after": "Removed time column",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "<div class=\"agenda-time\"><strong>95m</strong><span>00:25 → 02:00</span></div>",
+    "after": "Removed time column",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "<div class=\"agenda-time\"><strong>20m</strong><span>02:00 → 02:20</span></div>",
+    "after": "Removed time column",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "<div class=\"agenda-time\"><strong>90m</strong><span>02:20 → 03:50</span></div>",
+    "after": "Removed time column",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "<div class=\"agenda-time\"><strong>50m</strong><span>03:50 → 04:40</span></div>",
+    "after": "Removed time column",
+    "count": 1
+  },
+  {
+    "deck": "Day 2",
+    "before": "<div class=\"agenda-time\"><strong>20m</strong><span>04:40 → 05:00</span></div>",
+    "after": "Removed time column",
+    "count": 1
+  }
+]

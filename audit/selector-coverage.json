@@ -1,0 +1,329 @@
+{
+  "selectors": [
+    {
+      "selector": "*",
+      "base": "*",
+      "matches": 73
+    },
+    {
+      "selector": "html",
+      "base": "html",
+      "matches": 1
+    },
+    {
+      "selector": "body",
+      "base": "body",
+      "matches": 1
+    },
+    {
+      "selector": "hr",
+      "base": "hr",
+      "matches": 4
+    },
+    {
+      "selector": ".container",
+      "base": ".container",
+      "matches": 4
+    },
+    {
+      "selector": "h2",
+      "base": "h2",
+      "matches": 3
+    },
+    {
+      "selector": "header",
+      "base": "header",
+      "matches": 1
+    },
+    {
+      "selector": ".navbar",
+      "base": ".navbar",
+      "matches": 1
+    },
+    {
+      "selector": ".logo",
+      "base": ".logo",
+      "matches": 1
+    },
+    {
+      "selector": ".nav-links",
+      "base": ".nav-links",
+      "matches": 1
+    },
+    {
+      "selector": ".nav-links a",
+      "base": ".nav-links a",
+      "matches": 4
+    },
+    {
+      "selector": ".nav-links a:hover",
+      "base": ".nav-links a",
+      "matches": 4
+    },
+    {
+      "selector": "#hero",
+      "base": "#hero",
+      "matches": 1
+    },
+    {
+      "selector": ".profile-image",
+      "base": ".profile-image",
+      "matches": 1
+    },
+    {
+      "selector": "#hero h1",
+      "base": "#hero h1",
+      "matches": 1
+    },
+    {
+      "selector": ".highlight",
+      "base": ".highlight",
+      "matches": 1
+    },
+    {
+      "selector": "#hero p",
+      "base": "#hero p",
+      "matches": 1
+    },
+    {
+      "selector": ".btn",
+      "base": ".btn",
+      "matches": 2
+    },
+    {
+      "selector": ".btn:hover",
+      "base": ".btn",
+      "matches": 2
+    },
+    {
+      "selector": ".skills-list",
+      "base": ".skills-list",
+      "matches": 1
+    },
+    {
+      "selector": ".skills-list li",
+      "base": ".skills-list li",
+      "matches": 4
+    },
+    {
+      "selector": ".projects-grid",
+      "base": ".projects-grid",
+      "matches": 1
+    },
+    {
+      "selector": ".project-card",
+      "base": ".project-card",
+      "matches": 3
+    },
+    {
+      "selector": ".project-card:hover",
+      "base": ".project-card",
+      "matches": 3
+    },
+    {
+      "selector": ".project-card h3",
+      "base": ".project-card h3",
+      "matches": 3
+    },
+    {
+      "selector": ".project-card p",
+      "base": ".project-card p",
+      "matches": 3
+    },
+    {
+      "selector": ".project-link",
+      "base": ".project-link",
+      "matches": 3
+    },
+    {
+      "selector": ".project-link:hover",
+      "base": ".project-link",
+      "matches": 3
+    },
+    {
+      "selector": "#contact-form",
+      "base": "#contact-form",
+      "matches": 1
+    },
+    {
+      "selector": ".form-group",
+      "base": ".form-group",
+      "matches": 3
+    },
+    {
+      "selector": ".form-group label",
+      "base": ".form-group label",
+      "matches": 3
+    },
+    {
+      "selector": ".form-group input",
+      "base": ".form-group input",
+      "matches": 2
+    },
+    {
+      "selector": ".form-group textarea",
+      "base": ".form-group textarea",
+      "matches": 1
+    },
+    {
+      "selector": ".form-group input:focus",
+      "base": ".form-group input",
+      "matches": 2
+    },
+    {
+      "selector": ".form-group textarea:focus",
+      "base": ".form-group textarea",
+      "matches": 1
+    },
+    {
+      "selector": "footer",
+      "base": "footer",
+      "matches": 1
+    },
+    {
+      "selector": ".social-links",
+      "base": ".social-links",
+      "matches": 1
+    },
+    {
+      "selector": ".social-links a",
+      "base": ".social-links a",
+      "matches": 2
+    },
+    {
+      "selector": ".social-links a:hover",
+      "base": ".social-links a",
+      "matches": 2
+    },
+    {
+      "selector": ".navbar",
+      "base": ".navbar",
+      "matches": 1
+    },
+    {
+      "selector": ".projects-grid",
+      "base": ".projects-grid",
+      "matches": 1
+    }
+  ],
+  "classes": [
+    "navbar",
+    "logo",
+    "nav-links",
+    "container",
+    "profile-image",
+    "highlight",
+    "btn",
+    "skills-list",
+    "projects-grid",
+    "project-card",
+    "project-link",
+    "form-group",
+    "social-links"
+  ],
+  "ids": [
+    {
+      "id": "top",
+      "tag": "HEADER",
+      "classes": [],
+      "references": 1
+    },
+    {
+      "id": "hero",
+      "tag": "SECTION",
+      "classes": [
+        "container"
+      ],
+      "references": 1
+    },
+    {
+      "id": "skills",
+      "tag": "SECTION",
+      "classes": [
+        "container"
+      ],
+      "references": 1
+    },
+    {
+      "id": "projects",
+      "tag": "SECTION",
+      "classes": [
+        "container"
+      ],
+      "references": 1
+    },
+    {
+      "id": "contact",
+      "tag": "SECTION",
+      "classes": [
+        "container"
+      ],
+      "references": 2
+    },
+    {
+      "id": "contact-form",
+      "tag": "FORM",
+      "classes": [],
+      "references": 0
+    },
+    {
+      "id": "user-name",
+      "tag": "INPUT",
+      "classes": [],
+      "references": 1
+    },
+    {
+      "id": "user-email",
+      "tag": "INPUT",
+      "classes": [],
+      "references": 1
+    },
+    {
+      "id": "user-message",
+      "tag": "TEXTAREA",
+      "classes": [],
+      "references": 1
+    }
+  ],
+  "links": [
+    {
+      "href": "#top",
+      "exists": true
+    },
+    {
+      "href": "#hero",
+      "exists": true
+    },
+    {
+      "href": "#skills",
+      "exists": true
+    },
+    {
+      "href": "#projects",
+      "exists": true
+    },
+    {
+      "href": "#contact",
+      "exists": true
+    },
+    {
+      "href": "#contact",
+      "exists": true
+    }
+  ],
+  "labels": [
+    {
+      "for": "user-name",
+      "exists": true
+    },
+    {
+      "for": "user-email",
+      "exists": true
+    },
+    {
+      "for": "user-message",
+      "exists": true
+    }
+  ],
+  "duplicateIds": false
+}

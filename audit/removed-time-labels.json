@@ -1,0 +1,184 @@
+[
+  {
+    "deck": "Day 1",
+    "slide": 5,
+    "title": "Part 1: How does the web work?",
+    "removed_labels": [
+      "00:00 – 00:35 • Opening & Environment Setup"
+    ],
+    "removed_overview_title": null
+  },
+  {
+    "deck": "Day 1",
+    "slide": 8,
+    "title": "Set up your workspace (VS Code)",
+    "removed_labels": [
+      "15 minutes of hands-on practice"
+    ],
+    "removed_overview_title": null
+  },
+  {
+    "deck": "Day 1",
+    "slide": 9,
+    "title": "Phase 1: Essential HTML tools",
+    "removed_labels": [
+      "00:35 – 02:00 (85 Mins) • Phase 1"
+    ],
+    "removed_overview_title": null
+  },
+  {
+    "deck": "Day 1",
+    "slide": 22,
+    "title": "20-minute break + technical support",
+    "removed_labels": [
+      "02:00 – 02:20 • 20 Minutes Break",
+      "Start a 20-minute timer"
+    ],
+    "removed_overview_title": "20-minute break + technical support"
+  },
+  {
+    "deck": "Day 1",
+    "slide": 23,
+    "title": "Phase 2: Guided hands-on build",
+    "removed_labels": [
+      "02:20 – 03:50 (90 Mins) • Phase 2"
+    ],
+    "removed_overview_title": null
+  },
+  {
+    "deck": "Day 1",
+    "slide": 24,
+    "title": "Portfolio build: four checkpoints",
+    "removed_labels": [
+      "80-minute HTML5 lab · personalize at each checkpoint",
+      "15 min",
+      "20 min",
+      "25 min",
+      "20 min"
+    ],
+    "removed_overview_title": null
+  },
+  {
+    "deck": "Day 1",
+    "slide": 26,
+    "title": "Mentor review and final polish",
+    "removed_labels": [
+      "03:50 – 04:40 (50 Mins) • Mentoring Checklist"
+    ],
+    "removed_overview_title": null
+  },
+  {
+    "deck": "Day 1",
+    "slide": 27,
+    "title": "Interactive: quick recap quiz",
+    "removed_labels": [
+      "04:40 – 05:00 • Recap Quiz"
+    ],
+    "removed_overview_title": null
+  },
+  {
+    "deck": "Day 2",
+    "slide": 5,
+    "title": "Our five-hour plan",
+    "removed_labels": [
+      "Today's agenda • 300 minutes",
+      "25m →",
+      "95m →",
+      "20m →",
+      "90m →",
+      "50m →",
+      "20m",
+      "25m",
+      "00:00 → 00:25",
+      "95m",
+      "00:25 → 02:00",
+      "20m",
+      "02:00 → 02:20",
+      "90m",
+      "02:20 → 03:50",
+      "50m",
+      "03:50 → 04:40",
+      "20m",
+      "04:40 → 05:00"
+    ],
+    "removed_overview_title": "Our five-hour plan"
+  },
+  {
+    "deck": "Day 2",
+    "slide": 25,
+    "title": "20-minute break and technical support",
+    "removed_labels": [
+      "02:00 → 02:20 • Break & refresh",
+      "20min",
+      "Start a 20-minute timer"
+    ],
+    "removed_overview_title": "20-minute break and technical support"
+  },
+  {
+    "deck": "Day 2",
+    "slide": 26,
+    "title": "90-minute lab: four styling checkpoints",
+    "removed_labels": [
+      "02:20 → 03:50 • Guided hands-on lab",
+      "20 min",
+      "25 min",
+      "25 min",
+      "20 min"
+    ],
+    "removed_overview_title": "90-minute lab: four styling checkpoints"
+  },
+  {
+    "deck": "Day 2",
+    "slide": 27,
+    "title": "Checkpoint 1: link, reset and colors",
+    "removed_labels": [
+      "Checkpoint 1 / 4 • 20 minutes"
+    ],
+    "removed_overview_title": null
+  },
+  {
+    "deck": "Day 2",
+    "slide": 28,
+    "title": "Checkpoint 2: sticky navbar and centered hero",
+    "removed_labels": [
+      "Checkpoint 2 / 4 • 25 minutes"
+    ],
+    "removed_overview_title": null
+  },
+  {
+    "deck": "Day 2",
+    "slide": 29,
+    "title": "Checkpoint 3: skill pills and project cards",
+    "removed_labels": [
+      "Checkpoint 3 / 4 • 25 minutes"
+    ],
+    "removed_overview_title": null
+  },
+  {
+    "deck": "Day 2",
+    "slide": 30,
+    "title": "Checkpoint 4: form, footer and mobile",
+    "removed_labels": [
+      "Checkpoint 4 / 4 • 20 minutes"
+    ],
+    "removed_overview_title": null
+  },
+  {
+    "deck": "Day 2",
+    "slide": 31,
+    "title": "50 minutes: custom polish and mentor review",
+    "removed_labels": [
+      "03:50 → 04:40 • Custom polish & mentoring"
+    ],
+    "removed_overview_title": "50 minutes: custom polish and mentor review"
+  },
+  {
+    "deck": "Day 2",
+    "slide": 32,
+    "title": "Quick check: can you explain the layout?",
+    "removed_labels": [
+      "04:40 → 05:00 • Quick check"
+    ],
+    "removed_overview_title": null
+  }
+]

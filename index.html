@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2540">
+  <title>IEEE Aswan SB — Day 2: Styling &amp; Layout with CSS3</title>
+  <link rel="stylesheet" href="assets/deck-base.css">
+  <link rel="stylesheet" href="assets/day2.css">
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<div id="sw" role="region" aria-label="Workshop timer">
+  <select id="sw-duration" aria-label="Timer duration"><option value="15">15 min</option><option value="20" selected>20 min</option><option value="25">25 min</option><option value="50">50 min</option></select>
+  <span id="sw-time" role="timer">20:00</span>
+  <button id="sw-toggle" title="Start / Pause" aria-label="Start timer">▶</button>
+  <button id="sw-reset" title="Reset timer" aria-label="Reset timer">↺</button>
+  <button id="sw-close" title="Hide timer" aria-label="Hide timer">✕</button>
+</div>
+<aside id="notes-drawer" aria-label="Speaker notes">
+  <div class="notes-title"><h4>Speaker notes (S)</h4><button type="button" id="notes-close" aria-label="Close speaker notes">✕</button></div>
+  <p id="notes-text"></p>
+</aside>
+<div id="overview" role="dialog" aria-modal="true" aria-labelledby="overview-title" inert>
+  <div style="max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:24px;color:white">
+    <h2 id="overview-title" style="font-size:34px">Day 2 slide overview</h2>
+    <button type="button" class="btn-ui" id="overview-close">Close (O)</button>
+  </div>
+  <div class="ov-grid" id="ov-grid"></div>
+</div>
+<main id="stage" aria-label="Day 2 presentation"><div id="deck">
+
+<section class="s intro-slide on" id="intro-slide" data-title="IEEE Aswan animated intro" data-note="The original IEEE Aswan animation plays on load and advances to the cover automatically. The bottom Next button, Right Arrow, or Space continues immediately. R replays it.">
+  <iframe id="intro-frame" src="assets/IEEE-Aswan-Intro-v3.html?embed=1" title="IEEE Aswan Student Branch animated logo" tabindex="-1" sandbox="allow-scripts"></iframe>
+</section>
+
+<section class="s dark" id="cover" data-title="Day 2: Styling &amp; Layout with CSS3" data-note="Welcome students back. Yesterday HTML gave us structure. Today we use CSS to give that same portfolio a visual system, a layout, and a mobile view. All examples use vanilla CSS.">
+  <div class="bg-grid"></div>
+  <span class="bdg cyan">IEEE Aswan SB • Frontend Web Track</span>
+  <div class="hero-content">
+    <h1>Day 2: Styling &amp; Layout with <span class="cyan">CSS3</span></h1>
+    <p class="sub">From raw HTML structure to a modern, responsive website — one rule at a time</p>
+    <div class="row" style="margin-top:14px"><span class="bdg outline">Vanilla CSS3</span><span class="bdg outline">Flexbox &amp; Box Model</span><span class="bdg outline">Responsive Design</span></div>
+  </div>
+  <div class="hero-footer"><span>IEEE Aswan Student Branch — Web Technical Team</span><span>Day 02 / 05 • CSS Styling &amp; Responsive Design</span></div>
+</section>
+
+<section class="s" id="outcomes" data-title="Day 2 learning outcomes" data-note="Connect each goal to the final deliverable: students can link and target, control appearance and layout, and ship a responsive version of their existing Day 1 HTML. Reveal the three cards one at a time.">
+  <div class="top"><span class="bdg">Day 2 learning outcomes</span><h2>By the end of today, you will be able to:</h2></div>
+  <div class="g3 stretch">
+    <article class="card step"><div class="num">1</div><h3>Connect &amp; target elements</h3><p style="margin-top:14px">Link an external <code class="tag">style.css</code> file cleanly and target tags, <code class="tag">.classes</code>, <code class="tag">#ids</code>, and <code class="tag">:hover</code> states without selector confusion.</p></article>
+    <article class="card step"><div class="num">2</div><h3>Master the CSS toolkit</h3><p style="margin-top:14px">Control typography, the Box Model (<code class="tag">margin</code>, <code class="tag">padding</code>, <code class="tag">border-box</code>), Flexbox layouts, positioning, and smooth transitions.</p></article>
+    <article class="card highlight step"><div class="num" style="background:#0099d8">3</div><h3>Style a responsive portfolio</h3><p style="margin-top:14px;color:#e2e8f0">Transform your Day 1 <code class="tag">index.html</code> into a polished, mobile-ready <code class="tag">style.css</code> interface ready for Day 3 interactivity.</p></article>
+  </div>
+</section>
+
+<section class="s" id="roadmap" data-title="5-Day Track Roadmap" data-note="Day 1 is complete. Day 2 is our CSS day. Day 3 adds JavaScript, Day 4 introduces Git and starts the team hackathon, and Day 5 is publishing, judging, and certificates.">
+  <div class="top"><span class="bdg outline">5-Day Track Roadmap</span><h2>Our journey over the next five days</h2></div>
+  <div class="road-flow">
+    <article class="card"><div><span class="bdg teal">Day 1 ✓</span><h3>HTML5</h3></div><p>Completed: How the web works and the semantic portfolio skeleton.</p></article><span class="road-arrow" aria-hidden="true">→</span>
+    <article class="card active-day"><div><span class="bdg cyan">Day 2 (today)</span><h3>CSS3</h3></div><p>Colors, fonts, Box Model, Flexbox, and a mobile-friendly layout (Responsive).</p></article><span class="road-arrow" aria-hidden="true">→</span>
+    <article class="card"><div><span class="bdg outline">Day 3</span><h3>JavaScript</h3></div><p>Programming, manipulating the page (DOM), and responding to user actions.</p></article><span class="road-arrow" aria-hidden="true">→</span>
+    <article class="card"><div><span class="bdg outline">Day 4</span><h3>Git &amp; Hackathon</h3></div><p>Push your work to GitHub, form teams of 3–4, and start the hackathon.</p></article><span class="road-arrow" aria-hidden="true">→</span>
+    <article class="card"><div><span class="bdg teal">Day 5</span><h3>Judging and wrap-up</h3></div><p>Publish your site, present to three judges, and receive certificates.</p></article>
+  </div>
+</section>
+
+<section class="s" id="agenda" data-title="Session Flow" data-note="Walk through the session in order: recap and link the stylesheet, learn the CSS toolkit, take a break, complete the guided lab, personalize with mentor help, then review and prepare for Day 3.">
+  <div class="top"><span class="bdg">Session Flow</span><h2>Learn the toolkit. Style your own page.</h2></div>
+  <div class="agenda content">
+    <article class="card"><div><h3>01 → Recap &amp; linking</h3><p>Open yesterday's portfolio. Connect style.css.</p></div></article>
+    <article class="card tint"><div><h3>02 → Essential CSS toolkit</h3><p>Selectors, text, spacing, layout, motion, mobile.</p></div></article>
+    <article class="card"><div><h3>03 → Break &amp; refresh</h3><p>Stretch, recharge, and resolve file-path issues.</p></div></article>
+    <article class="card tint"><div><h3>04 → Guided portfolio styling</h3><p>Four checkpoints, one complete stylesheet.</p></div></article>
+    <article class="card"><div><h3>05 → Custom polish &amp; mentoring</h3><p>Personalize your palette, spacing, and hover states.</p></div></article>
+    <article class="card"><div><h3>06 → Wrap-up &amp; Day 3 prep</h3><p>Showcase 2–3 pages. Prepare for JavaScript.</p></div></article>
+  </div>
+</section>
+
+<section class="s" id="before-after" data-title="Same HTML, a different experience" data-note="Both previews contain the same semantic Day 1 portfolio. Use the toggle to remove and restore the stylesheet. Ask students to identify changes to spacing, typography, colors, and layout. CSS does not replace the HTML content.">
+  <div class="top"><span class="bdg">Day 1 recap → Day 2 transformation</span><h2>Same content. A whole new experience.</h2><p class="sub">HTML describes the content. CSS controls how it looks and how it fits.</p></div>
+  <div class="demo-toolbar"><button class="btn-ui active" id="style-toggle" aria-pressed="true">CSS is on — turn it off</button><span class="small muted" id="style-caption">The right preview uses the complete portfolio stylesheet.</span></div>
+  <div class="g2 stretch content">
+    <div class="browser-mock comparison-browser"><div class="browser-bar"><div class="dots"><i></i><i></i><i></i></div><span class="browser-url">Day 1 • index.html</span><span class="pill">HTML only</span></div><div class="preview-window"><iframe class="portfolio-frame" data-portfolio="plain" title="Portfolio before CSS" sandbox></iframe></div></div>
+    <div class="browser-mock comparison-browser"><div class="browser-bar"><div class="dots"><i></i><i></i><i></i></div><span class="browser-url">Day 2 • index.html + style.css</span><span class="pill green">Styled</span></div><div class="preview-window"><iframe class="portfolio-frame" id="styled-preview" data-portfolio="styled" title="Portfolio after CSS" sandbox></iframe></div></div>
+  </div>
+</section>
+
+<section class="s" id="linking" data-title="Connect CSS: inline, internal, external" data-note="In the recap, create style.css beside the existing Day 1 index.html and add the stylesheet link inside head. Show all three methods, then standardize on external CSS. For linking problems check the filename, folder, saved file, and browser DevTools Network tab.">
+  <div class="top"><span class="bdg">01 • Connect your stylesheet</span><h2>Three ways to add CSS. One file for our project.</h2></div>
+  <div class="g3 stretch content link-methods">
+    <article class="card"><span class="pill">Inline • one element</span><h3>Inside an attribute</h3><div class="code-box compact"><pre data-lang="html">&lt;h1 style="color: blue;"&gt;
+  Hello!
+&lt;/h1&gt;</pre></div><p class="small">Useful for a quick experiment. Repeated styles are hard to maintain.</p></article>
+    <article class="card"><span class="pill">Internal • one page</span><h3>Inside a &lt;style&gt; tag</h3><div class="code-box compact"><pre data-lang="html">&lt;head&gt;
+  &lt;style&gt;
+    h1 { color: blue; }
+  &lt;/style&gt;
+&lt;/head&gt;</pre></div><p class="small">Keeps rules together, but mixes them with the page structure.</p></article>
+    <article class="card tint"><span class="pill green">Our standard • external</span><h3>Link a separate file</h3><div class="code-box compact"><pre data-lang="html">&lt;head&gt;
+  &lt;link rel="stylesheet"
+        href="style.css"&gt;
+&lt;/head&gt;</pre></div><p class="small">Reusable rules in <strong>style.css</strong>. HTML stays clear and organized.</p></article>
+  </div>
+  <div class="bottom-note"><strong>Try it:</strong> create <code>style.css</code> beside <code>index.html</code>, add the link inside <code>&lt;head&gt;</code>, then write <code>body { background-color: #f8fafc; }</code>.</div>
+</section>
+
+<section class="s" id="rule-anatomy" data-title="Read a CSS rule and resolve a conflict" data-note="Explain the selector, braces, property, colon, value, and semicolon. For this beginner example, all rules are ordinary author rules with no layers or important declarations. IDs beat classes and classes beat tag selectors. Equal specificity is resolved by later source order. Prefer predictable classes instead of escalating specificity.">
+  <div class="top"><span class="bdg">02 • CSS rule anatomy</span><h2>Choose a target. Describe its appearance.</h2></div>
+  <div class="g2 content">
+    <div class="stack"><div class="code-box" style="font-size:34px;padding:40px"><pre data-lang="css">.project-card {
+  color: #2563eb;
+  padding: 24px;
+}</pre></div><div class="row"><span class="pill">.project-card → selector</span><span class="pill">color → property</span><span class="pill">#2563eb → value</span></div><p class="small muted">Each <strong>property: value;</strong> pair is a declaration. Braces group declarations into a rule.</p></div>
+    <article class="card"><h3>What if two rules disagree?</h3><p class="small" style="margin:14px 0">For ordinary rules in this stylesheet:</p><div class="rule-strip" style="font-size:23px">#id <span>›</span> .class <span>›</span> tag</div><div class="code-box compact" style="margin-top:20px"><pre data-lang="css">.btn { color: red; }
+.btn { color: blue; } /* later wins */</pre></div><p class="small" style="margin-top:18px">Same specificity? The later rule wins. Use DevTools → <strong>Styles</strong> to see crossed-out declarations.</p></article>
+  </div>
+  <div class="bottom-note">Missing change? Check the selector, file link, spelling, and saved file before adding more rules.</div>
+</section>
+
+<section class="s" id="selectors" data-title="CSS Selectors Playground" data-note="Choose each selector and read its live CSS rule. The two real paragraphs turn blue together; only the two cards receive a blue border and pale background; the unique hero-title turns teal and bold. Select Hover, then point at Contact me or use the toggle with mouse, keyboard, or touch. Moving away removes the state unless it is toggled on. Match badges track the active rule. Each mode replaces the previous rule. For ordinary conflicting rules, remember ID beats class beats tag.">
+  <div class="top"><span class="bdg">03 • CSS Selectors Playground</span><h2>Choose a selector. Watch its matches light up.</h2><p class="sub">The same HTML stays in place. Only the active CSS rule changes.</p></div>
+  <div class="selector-layout content">
+    <div class="stack selector-controls">
+      <div class="selector-options" role="group" aria-label="Selector type">
+        <button type="button" class="btn-ui sec active" data-selector="tag" aria-pressed="true">Element / Tag <code>p</code></button>
+        <button type="button" class="btn-ui sec" data-selector="class" aria-pressed="false">Class <code>.card</code></button>
+        <button type="button" class="btn-ui sec" data-selector="id" aria-pressed="false">ID <code>#hero-title</code></button>
+        <button type="button" class="btn-ui sec" data-selector="hover" aria-pressed="false">Hover <code>.btn:hover</code></button>
+      </div>
+      <div class="code-box selector-rule"><div class="code-head">Active rule • applied to the preview</div><pre id="selector-code" aria-live="polite"></pre></div>
+      <div class="card selector-summary"><span class="pill green" id="selector-count" role="status">2 elements matched</span><p class="small" id="selector-status">Every p element receives blue text.</p><button type="button" class="btn-ui sec" id="selector-hover-toggle" aria-pressed="false" disabled>Toggle hover: off</button></div>
+    </div>
+    <article class="card selector-preview">
+      <div class="selector-preview-head"><h3>Live mini-DOM</h3><span class="tiny muted">HTML tag → rendered element</span></div>
+      <div id="selector-dom">
+        <div class="selector-entry"><code class="selector-tag">&lt;h3 id="hero-title"&gt;</code><h3 id="hero-title" data-selector-node>My portfolio</h3><span class="selector-match-label">✓ match</span></div>
+        <div class="selector-entry"><code class="selector-tag">&lt;p&gt;</code><p data-selector-node>Hello, I'm a developer.</p><span class="selector-match-label">✓ match</span></div>
+        <div class="selector-entry"><code class="selector-tag">&lt;p&gt;</code><p data-selector-node>I build things for the web.</p><span class="selector-match-label">✓ match</span></div>
+        <div class="selector-entry"><code class="selector-tag">&lt;div class="card"&gt;</code><div class="card" data-selector-node>Project: Portfolio</div><span class="selector-match-label">✓ match</span></div>
+        <div class="selector-entry"><code class="selector-tag">&lt;div class="card"&gt;</code><div class="card" data-selector-node>Project: Workshop</div><span class="selector-match-label">✓ match</span></div>
+        <div class="selector-entry"><code class="selector-tag">&lt;button class="btn"&gt;</code><button type="button" class="btn" id="selector-demo-button" data-selector-node>Contact me</button><span class="selector-match-label">✓ match</span></div>
+      </div>
+    </article>
+  </div>
+  <div class="bottom-note selector-takeaway"><strong>Specificity:</strong> <code>#id &gt; .class &gt; tag</code><span>Unique target → reusable group → every tag of that type.</span></div>
+  <style id="selector-live-style"></style>
+</section>
+
+<section class="s" id="colors" data-title="Colors: names, HEX and RGB" data-note="Teach direct color values: blue is a named color; HEX #2563eb and RGB rgb(37, 99, 235) describe the same blue. Named blue is a different shade. Click the palette buttons to change the literal HEX values in both the live heading and button rules. Students type the displayed values directly into style.css. Use color for text and background-color for surfaces.">
+  <div class="top"><span class="bdg">04 • Color names, HEX &amp; RGB</span><h2>Give every color a direct value.</h2></div>
+  <div class="g2 content stretch">
+    <div class="stack"><div class="card color-formats"><h3>Three ways to write a color</h3><p><code>blue</code><span>A color name</span></p><p><code>#2563eb</code><span>HEX • our portfolio blue</span></p><p><code>rgb(37, 99, 235)</code><span>RGB • the same portfolio blue</span></p></div><div class="swatches"><div class="swatch"><div class="swatch-color" style="background:#2563eb"></div><div class="swatch-text">#2563eb<small>Primary • links &amp; buttons</small></div></div><div class="swatch"><div class="swatch-color" style="background:#f8fafc"></div><div class="swatch-text">#f8fafc<small>Page background</small></div></div><div class="swatch"><div class="swatch-color" style="background:#ffffff"></div><div class="swatch-text">#ffffff<small>Cards &amp; forms</small></div></div><div class="swatch"><div class="swatch-color" style="background:#0f172a"></div><div class="swatch-text">#0f172a<small>Readable text</small></div></div></div></div>
+    <div class="stack"><div class="code-box"><pre id="palette-code" aria-live="polite"></pre></div><div class="palette-preview" id="palette-preview"><div class="row" style="justify-content:space-between"><strong id="palette-heading">Direct HEX values</strong><div class="palette-options" role="group" aria-label="Preview color"><button type="button" data-color="#2563eb" style="background:#2563eb" aria-label="Blue palette" aria-pressed="true"></button><button type="button" data-color="#0d9488" style="background:#0d9488" aria-label="Teal palette" aria-pressed="false"></button><button type="button" data-color="#7c3aed" style="background:#7c3aed" aria-label="Purple palette" aria-pressed="false"></button></div></div><button type="button" id="palette-button" tabindex="-1">Contact me</button><span id="palette-value" class="tiny" style="margin-left:14px">#2563eb</span></div><p class="small muted"><code>color</code> changes text; <code>background-color</code> changes the surface behind it. Type each value directly in its rule.</p></div>
+  </div>
+</section>
+
+<section class="s" id="typography" data-title="Interactive: typography and readable text" data-note="Compare line-height 1.05 with 1.6 using the slider. Explain font-family fallback, size, weight, and alignment in the sample. A unitless line-height scales with font-size. Removing link underlines should keep links recognizable through color, context, and a visible hover or focus style. A Google Font is optional; this offline deck uses system fonts.">
+  <div class="top"><span class="bdg">05 • Typography &amp; text</span><h2>Readable text is a design decision.</h2></div>
+  <div class="g2 content stretch">
+    <div class="stack"><div class="type-example"><span class="eyebrow">A portfolio introduction</span><h3>Hi, I'm a frontend developer.</h3><p id="type-paragraph">I build clean, accessible websites. A comfortable line height gives each line room to breathe and helps readers follow the text.</p><a href="#typography" style="display:inline-block;text-decoration:none;color:#2563eb;font-size:21px;font-weight:600;margin-top:20px">View my projects →</a></div><div class="card"><div class="range-row"><label for="line-height">line-height</label><input id="line-height" type="range" min="1.05" max="2" step=".05" value="1.6"><output id="line-height-value" for="line-height">1.60</output></div><p class="tiny muted" style="margin-top:10px">Slide left for cramped text; return to 1.6 for breathing room.</p></div></div>
+    <div class="stack"><div class="anatomy-list"><div class="card"><code>font-family</code><p>Typeface + fallback fonts</p></div><div class="card"><code>font-size: 24px</code><p>The size of the characters</p></div><div class="card"><code>font-weight: 700</code><p>Bold enough for a heading</p></div><div class="card"><code>text-align: left</code><p>How text sits inside its box</p></div></div><div class="code-box compact"><pre data-lang="css">body {
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+}
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }</pre></div><p class="small muted">Optional: load a Google Font in <code>&lt;head&gt;</code> and keep a system fallback. A custom font is not required.</p></div>
+  </div>
+</section>
+
+<section class="s" id="sizing" data-title="Sizing, units and centered containers" data-note="Explain width, max-width, height, px, percent, and rem with concrete examples. At a default root size of 16px, 1.5rem is 24px. A max-width limits growth without forcing a fixed width on small screens. Auto side margins center a narrower block. Avoid fixing text container heights unnecessarily.">
+  <div class="top"><span class="bdg">06 • Sizing &amp; spacing</span><h2>Let the content fit. Keep the page centered.</h2></div>
+  <div class="g2 content stretch">
+    <div class="stack"><div class="units-grid"><article class="card"><h3>px</h3><p class="small">A precise CSS size.</p><div class="unit-bar" style="width:120px"></div><p class="tiny">width: 120px</p></article><article class="card"><h3>%</h3><p class="small">Relative to the parent.</p><div class="unit-bar" style="width:75%;background:#0d9488"></div><p class="tiny">width: 75%</p></article><article class="card"><h3>rem</h3><p class="small">Relative to root font size.</p><p class="tiny" style="margin-top:12px">1.5rem = 24px<br>when root size = 16px</p></article><article class="card"><h3>height: auto</h3><p class="small">Let text determine height.</p><p class="tiny" style="margin-top:12px">Use fixed heights for<br>intentional image frames.</p></article></div></div>
+    <div class="stack"><div class="code-box"><pre data-lang="css">.container {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}</pre></div><div class="card tint" style="padding:30px"><div style="display:flex;align-items:center;gap:16px;font-size:17px;color:#00629b"><span>auto →</span><div style="flex:1;background:#fff;border:2px solid #0099d8;border-radius:12px;padding:32px 14px;text-align:center"><strong style="font-size:24px">Centered content</strong><p class="tiny">max-width: 1050px</p></div><span>← auto</span></div></div><p class="small muted"><strong>max-width</strong> caps the width. <strong>margin: 0 auto</strong> shares the remaining horizontal space equally.</p></div>
+  </div>
+</section>
+
+<section class="s" id="box-model" data-title="Interactive: the Box Model" data-note="Name the four layers from the inside out: content, padding, border, margin. Move padding and border sliders, then margin. Padding expands the colored interior; margin creates external separation. This live example intentionally uses content-box so the measured width grows. The next slide explains border-box.">
+  <div class="top"><span class="bdg">07 • The Box Model</span><h2>Every element is a box with four layers.</h2></div>
+  <div class="g2 content stretch">
+    <div class="stack"><div class="box-model"><span class="box-label" style="color:#92400e">MARGIN • space outside</span><div class="box-border"><span class="box-label">BORDER • visible edge</span><div class="box-padding"><span class="box-label">PADDING • space inside</span><div class="box-content">CONTENT<br><span class="tiny">text, images, buttons</span></div></div></div></div><p class="small muted">Margin separates neighbors. Padding separates content from its border.</p></div>
+    <article class="card stack"><span class="eyebrow">Change the box live</span><div class="box-stage"><div id="live-box">240px content width</div></div><div class="range-row"><label for="box-padding">padding</label><input type="range" id="box-padding" min="0" max="40" value="20"><output id="box-padding-value">20px</output></div><div class="range-row"><label for="box-border">border</label><input type="range" id="box-border" min="0" max="16" value="6"><output id="box-border-value">6px</output></div><div class="range-row"><label for="box-margin">margin</label><input type="range" id="box-margin" min="0" max="30" value="0"><output id="box-margin-value">0px</output></div><p id="box-measure" class="small" role="status">Border-box width: 292px. Margin is outside this width.</p></article>
+  </div>
+</section>
+
+<section class="s" id="border-box" data-title="content-box versus border-box" data-note="The content-box example declares width 300, padding 20 on both sides, and a 10px border on both sides: the painted width is 360. The border-box example keeps its painted width at 300 and reduces content to 240. Margin is never included in either width. Students should add the universal reset before laying out cards or form fields.">
+  <div class="top"><span class="bdg">08 • Predictable widths</span><h2>A 300px box should fit in 300px.</h2></div>
+  <div class="g2 content stretch sizing-cards">
+    <article class="card"><span class="pill orange">Default • content-box</span><h3>Padding and border add to the width.</h3><div style="display:flex;align-items:center;justify-content:center;min-height:170px"><div class="width-track"><div class="width-item content-size">300px content</div></div></div><div class="sizing-formula">300 + 40 + 20 = <span style="color:#dc2626">360px</span></div><p class="small">width + left/right padding + left/right border</p></article>
+    <article class="card tint"><span class="pill green">Our reset • border-box</span><h3>Padding and border stay inside.</h3><div style="display:flex;align-items:center;justify-content:center;min-height:170px"><div class="width-track"><div class="width-item">240px content</div></div></div><div class="sizing-formula">240 + 40 + 20 = <span style="color:#0d9488">300px</span></div><p class="small">The declared width includes padding and border.</p></article>
+  </div>
+  <div class="rule-strip" style="margin-top:24px;justify-content:space-between"><code>* { box-sizing: border-box; }</code><span style="font:500 19px 'Segoe UI',sans-serif;color:#bae6fd">Margin still lives outside the box.</span></div>
+</section>
+
+<section class="s" id="display" data-title="Display: block, inline, flex and none" data-note="Show block elements occupying a row and inline elements flowing with text. Flex changes the layout of direct children. The toggle really applies display none to the demo hr and removes its layout space. Emphasize that hiding the hr keeps the original HTML intact.">
+  <div class="top"><span class="bdg">09 • Display</span><h2>The first layout question: how does it flow?</h2></div>
+  <div class="display-cells content">
+    <article class="card"><h3><code>display: block</code></h3><p class="small muted">Starts a new line; normally fills available width.</p><div class="display-example"><div class="demo-box">A full row</div><div class="demo-box">Another full row</div></div></article>
+    <article class="card"><h3><code>display: inline</code></h3><p class="small muted">Flows with the surrounding text.</p><div class="display-example">Text before <span class="demo-box">a span</span> and <span class="demo-box">a link</span> stays in the same text flow.</div></article>
+    <article class="card"><h3><code>display: flex</code></h3><p class="small muted">A parent arranges its direct children.</p><div class="display-example flex"><div class="demo-box">One</div><div class="demo-box">Two</div><div class="demo-box">Three</div></div></article>
+    <article class="card"><div class="row" style="justify-content:space-between"><h3><code>display: none</code></h3><button type="button" class="btn-ui sec" style="font-size:15px;padding:8px 14px" id="hr-toggle" aria-pressed="false">Hide &lt;hr&gt;</button></div><p class="small muted">Removes the element and its layout space.</p><div class="display-example"><span>Section above</span><hr id="display-hr" style="display:block;border:0;border-top:3px solid #0099d8;margin:14px 0"><span style="display:block">Section below</span></div></article>
+  </div>
+</section>
+
+<section class="s" id="flexbox-concept" data-title="Flexbox: parent, children and axes" data-note="Explain this mental model before opening the next slide's playground. Put display flex on the parent, such as navbar or skills-list. Only its direct children become flex items, initially in a row. Trace the horizontal main axis: justify-content places the group at flex-start, center, or space-between. Trace the vertical cross axis: align-items places items at flex-start, center, or flex-end. Gap adds consistent spacing between items on the parent. Row is the default; column swaps the axes so main becomes vertical and cross horizontal. Ask students which element gets display flex, then advance to test each property one at a time.">
+  <div class="top"><span class="bdg">10 • Understand Flexbox</span><h2>Flex the parent. Arrange its direct children.</h2><p class="sub">One container controls the direction, alignment, and spacing of its flex items.</p></div>
+  <div class="flex-concept-layout content">
+    <article class="card stack flex-parent-card">
+      <h3>1. The parent gets the rule</h3>
+      <div class="code-box compact"><pre data-lang="css">.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; gap: 24px;
+}</pre></div>
+      <div class="concept-parent"><span class="concept-parent-label"><code>.navbar</code> • parent container</span><div class="concept-children"><div>Logo<small>flex item 1</small></div><div>Links<small>flex item 2</small></div><div>Button<small>flex item 3</small></div></div></div>
+      <p class="small">Its direct children become <strong>flex items</strong> in a row. The same idea works on <code>.skills-list</code>.</p>
+    </article>
+    <article class="card flex-axis-card">
+      <h3>2. Follow the axes <span class="pill">flex-direction: row</span></h3>
+      <div class="concept-axis-diagram" role="img" aria-label="For row: the horizontal main axis is controlled by justify-content; the vertical cross axis is controlled by align-items. Three items sit in a row with a gap between each pair.">
+        <div class="concept-main-axis">Main axis → justify-content</div><div class="concept-cross-axis"><span>Cross axis ↓</span></div>
+        <div class="concept-axis-items"><span>1</span><small>← gap →</small><span>2</span><small>← gap →</small><span>3</span></div>
+      </div>
+      <div class="axis-legend"><div><strong>Main axis • justify-content</strong><code>flex-start · center · space-between</code></div><div><strong>Cross axis • align-items</strong><code>flex-start · center · flex-end</code></div></div>
+      <p class="small muted"><code>gap: 24px;</code> adds clean space between items.</p>
+    </article>
+  </div>
+  <div class="flex-direction-strip"><strong>Direction sets the main axis</strong><div><code>row →</code><span class="direction-mini"><b>1</b><b>2</b><b>3</b></span><span>Main →<br>Cross ↓</span></div><div><code>column ↓</code><span class="direction-mini column"><b>1</b><b>2</b><b>3</b></span><span>Main ↓<br>Cross →</span></div><span>Next: try each property<br>in the Flexbox playground →</span></div>
+</section>
+
+<section class="s" id="flexbox" data-title="Interactive: the Flexbox playground" data-note="Build on the parent and axes diagram from the previous slide. Spend time here. Change justify-content, align-items, direction, and gap one at a time. Main axis follows flex-direction. With column, justify-content is vertical and align-items is horizontal. The axis labels update with direction. The container has spare width and height so alignment changes remain visible. Use Reset for the initial row.">
+  <div class="top"><span class="bdg">11 • Flexbox playground</span><h2>One parent. Three boxes. Every alignment.</h2><p class="sub">justify-content follows the main axis. align-items follows the cross axis.</p></div>
+  <div class="flex-layout content">
+    <article class="card flex-controls"><label for="flex-justify">justify-content<select id="flex-justify"><option>flex-start</option><option>center</option><option>space-between</option><option>space-around</option></select></label><label for="flex-align">align-items<select id="flex-align"><option>flex-start</option><option selected>center</option><option>flex-end</option></select></label><label for="flex-direction">flex-direction<select id="flex-direction"><option>row</option><option>column</option></select></label><div class="range-row"><label for="flex-gap">gap</label><input type="range" id="flex-gap" min="0" max="32" value="16"><output id="flex-gap-value">16px</output></div><button type="button" class="btn-ui sec" id="flex-reset">Reset playground</button></article>
+    <div class="stack"><div class="flex-play"><div class="axis-main" id="main-axis">Main axis → row</div><div class="axis-cross" id="cross-axis">Cross axis ↓</div><div id="flex-arena"><div class="flex-item">1</div><div class="flex-item">2</div><div class="flex-item">3</div></div></div><div class="code-box compact"><pre id="flex-code" aria-live="polite"></pre></div></div>
+  </div>
+</section>
+
+<section class="s" id="flex-patterns" data-title="Flexbox in the navbar, hero and skills" data-note="Tie the abstract playground to the actual portfolio. The navbar uses space-between and center. The hero uses column and center. Skill pills use wrap so additional badges continue onto another row. Gap belongs on the parent. The projects also use a flex parent: flex 1 gives each card an equal share of the row, while each card uses column internally.">
+  <div class="top"><span class="bdg">12 • Use Flexbox in the portfolio</span><h2>Three familiar patterns from the same toolkit.</h2></div>
+  <div class="g3 stretch content">
+    <article class="card stack"><span class="pill">Navbar • row</span><div style="display:flex;justify-content:space-between;align-items:center;padding:22px 16px;background:#eff6ff;border-radius:12px"><strong style="font-size:20px;color:#2563eb">Your Name</strong><span class="tiny">About &nbsp; Work</span></div><div class="code-box compact"><pre data-lang="css">.navbar {
+  display: flex;
+  justify-content:
+    space-between;
+  align-items: center;
+}</pre></div><p class="small">Logo to one side, links to the other.</p></article>
+    <article class="card stack"><span class="pill">Hero • column</span><div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#eff6ff;border-radius:12px;padding:16px"><img src="assets/profile.svg" alt="Illustrated developer avatar" style="width:46px;height:46px;border-radius:50%"><strong class="small">Hi, I'm Your Name</strong></div><div class="code-box compact"><pre data-lang="css">#hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}</pre></div><p class="small">Stack the image, heading, text, and button.</p></article>
+    <article class="card stack"><span class="pill">Skills • wrap</span><div style="display:flex;flex-wrap:wrap;gap:8px;padding:16px;background:#eff6ff;border-radius:12px"><span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">JavaScript</span><span class="pill">Git</span></div><div class="code-box compact"><pre data-lang="css">.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}</pre></div><p class="small">Badges flow to the next row when space runs out.</p></article>
+  </div>
+</section>
+
+<section class="s" id="positioning" data-title="Position: relative, absolute, sticky and fixed" data-note="The dashed rectangle is the relative parent. The badge is absolute at top/right 22px. The green box is relatively shifted while its original space remains. Sticky stays in normal flow and sticks within its scroll container after reaching top 0. Fixed is attached to the viewport and removed from normal flow. The presentation control bar is a real fixed example.">
+  <div class="top"><span class="bdg">13 • Positioning</span><h2>Anchor a badge. Keep navigation in view.</h2></div>
+  <div class="g2 content stretch">
+    <article class="card stack"><h3>relative → an anchor for absolute</h3><div class="position-anchor"><span class="tiny" style="color:#0f766e">Parent: position: relative</span><div class="absolute-badge">absolute<br><span class="tiny">top: 22px; right: 22px;</span></div><div class="relative-ghost"><div class="relative-shift">relative shift</div></div></div><div class="code-box compact"><pre data-lang="css">.card { position: relative; }
+.badge {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+}</pre></div></article>
+    <div class="stack"><article class="card"><span class="pill green">sticky • within its container</span><h3 style="margin-top:12px">Scrolls normally, then sticks at an edge.</h3><div class="code-box compact" style="margin-top:14px"><pre data-lang="css">header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}</pre></div></article><article class="card"><span class="pill">fixed • viewport</span><h3 style="margin-top:12px">Stays attached to the screen.</h3><p class="small" style="margin-top:12px">Our bottom presentation bar uses <code>position: fixed</code>. It remains visible while slides change.</p></article></div>
+  </div>
+</section>
+
+<section class="s" id="stacking" data-title="Interactive: z-index layer order and overflow" data-note="Teach the left card first: our portfolio header uses position sticky and top 0 to stay at the top while the mini-page scrolls. The green positioned card has z-index 1. Toggle the navbar between 100 and 0: the demo brings the green card to the navbar so students immediately see it pass under or over the header. Students can also scroll the mini-page themselves. The layer badges update to match the visible order. All of these elements belong to the same mini-page; the numbers compare their order here. Then teach the right card separately: the same project-card has border-radius 12px and a banner plus text larger than its box. Visible lets the extra image and text spill out; hidden clips them to the rounded border; auto lets students scroll inside the card to see the extra content. Switch all three buttons, and scroll both directions in auto. In a real portfolio, use z-index 100 to keep the sticky header above project cards, and overflow hidden to keep banner images neatly inside rounded project cards.">
+  <div class="top"><span class="bdg">14 • Stacking &amp; overflow</span><h2>Decide what stays in front — and what gets clipped.</h2></div>
+  <div class="stacking-panels content">
+    <article class="card stacking-card" aria-labelledby="z-index-title">
+      <div class="stacking-card-heading"><div class="stacking-card-title"><h3 id="z-index-title"><code>z-index</code></h3><span>Layer order: who stays on top?</span></div><p>Controls which element sits in front when elements overlap.</p></div>
+      <div class="layer-controls"><button type="button" class="btn-ui sec" id="z-toggle" aria-pressed="true" aria-controls="scroll-header layer-map">Navbar z-index: 100 (In Front)</button><span>Scroll below ↕</span></div>
+      <div class="scroll-demo" id="scroll-demo" tabindex="0" role="region" aria-label="Scroll the mini-page to see a green project card pass under or over the sticky navbar">
+        <header class="scroll-header" id="scroll-header"><strong>Portfolio navbar <span id="scroll-z-value">z-index: 100</span></strong><code>position: sticky; top: 0;</code></header>
+        <div class="scroll-content"><p>Normal page content</p><div class="scroll-layer" id="scroll-layer"><strong>Positioned project card</strong><span>z-index: 1</span><p>Scroll me past the blue navbar ↑</p></div><p class="scroll-page-copy">The navbar stays at the top.<br>Which element covers the other?</p></div>
+      </div>
+      <div class="layer-map" id="layer-map" aria-label="Layer order, from front to back"><div class="layer-navbar" id="layer-navbar">Front → Navbar (z-index: 100)</div><div class="layer-card" id="layer-card">Middle → Positioned Card (z-index: 1)</div><div class="layer-normal">Back → Normal Page Content</div></div>
+      <p class="stacking-takeaway">Higher number = closer to you. That is why our sticky <code>&lt;header&gt;</code> uses <code>z-index: 100</code>.</p>
+    </article>
+    <article class="card stacking-card overflow-card" aria-labelledby="overflow-title">
+      <div class="stacking-card-heading"><div class="stacking-card-title"><h3 id="overflow-title"><code>overflow</code></h3><span>Content larger than its box</span></div><p>Controls what happens when content or an image exceeds its container.</p></div>
+      <div class="overflow-modes" role="group" aria-label="Choose an overflow mode"><button type="button" class="btn-ui sec active" data-overflow="visible" aria-pressed="true" aria-controls="overflow-crop">overflow: visible</button><button type="button" class="btn-ui sec" data-overflow="hidden" aria-pressed="false" aria-controls="overflow-crop">overflow: hidden</button><button type="button" class="btn-ui sec" data-overflow="auto" aria-pressed="false" aria-controls="overflow-crop">overflow: auto</button></div>
+      <div class="overflow-demo-stage"><div class="overflow-demo-card" id="overflow-crop" tabindex="0" role="region" aria-label="Rounded project card with oversized content" aria-describedby="overflow-status"><div class="overflow-demo-content"><img src="assets/landscape.svg" alt="Mountain landscape banner extending beyond the project card"><div class="overflow-project-copy"><strong>Personal Portfolio</strong><p>An image and text larger than their box.</p></div></div></div><span class="overflow-card-label"><code>.project-card</code> • <code>border-radius: 12px</code></span></div>
+      <p class="overflow-status" id="overflow-status" role="status"><strong>visible (default):</strong> Extra image and text spill outside the card border.</p>
+      <p class="stacking-takeaway">Use <code>overflow: hidden</code> to keep images neatly inside rounded cards.</p>
+    </article>
+  </div>
+</section>
+
+<section class="s" id="visuals" data-title="Backgrounds, rounded images, shadows and opacity" data-note="The landscape is a local image so background-image works offline. Cover fills the frame while cropping as needed; contain fits the complete image and may leave space. A circle needs equal width and height plus border-radius 50 percent. Object-fit cover crops img elements. Move opacity to see that it affects an element including its content.">
+  <div class="top"><span class="bdg">15 • Backgrounds &amp; visual polish</span><h2>Small details make a coherent interface.</h2></div>
+  <div class="g3 content stretch visual-cards">
+    <article class="card stack"><div class="landscape" role="img" aria-label="Illustrated mountain landscape"></div><h3>Backgrounds that fill the frame</h3><div class="code-box compact"><pre data-lang="css">.banner {
+  background-color: #0a2540;
+  background-image:
+    url('landscape.svg');
+  background-size: cover;
+  background-position: center;
+}</pre></div><p class="small">cover fills and crops.<br>contain keeps the whole image.</p></article>
+    <article class="card stack"><img class="visual-avatar" src="assets/profile.svg" alt="Circular developer avatar"><h3>A circular profile image</h3><div class="code-box compact"><pre data-lang="css">.profile-image {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  object-fit: cover;
+}</pre></div><p class="small">Equal sides + 50% radius = a circle.</p></article>
+    <article class="card stack"><div class="opacity-sample" id="opacity-sample" style="box-shadow:0 12px 24px #0a254030"><strong style="font-size:25px">A little depth</strong><p class="small" style="margin-top:8px">Text fades with its surface.</p></div><h3>Shadow &amp; transparency</h3><div class="code-box compact"><pre data-lang="css">.card {
+  box-shadow:
+    0 12px 24px #0a254030;
+  opacity: 1;
+}</pre></div><div class="range-row"><label for="opacity-control" style="min-width:65px">opacity</label><input id="opacity-control" type="range" min=".2" max="1" step=".1" value="1"><output id="opacity-value" style="min-width:35px">1.0</output></div></article>
+  </div>
+</section>
+
+<section class="s" id="motion" data-title="Interactive: hover, transitions and transforms" data-note="Hover or focus the card. It lifts by 4px with a 0.2-second ease transition. Transform changes the visual position without moving neighboring layout boxes. Cursor pointer signals a clickable target; reserve it for actual controls. A reduced-motion preference disables the transition in the deck. Focus styling makes this teaching example usable without a mouse.">
+  <div class="top"><span class="bdg">16 • Hover &amp; motion</span><h2>Give an action a small, clear response.</h2></div>
+  <div class="g2 content">
+    <div class="stack"><button type="button" class="hover-card" id="motion-card"><span class="eyebrow">A live hover example</span><strong>Personal Portfolio</strong><span>A clean, responsive page with consistent colors, comfortable spacing, and one subtle hover lift.</span><span style="color:#00629b;font-weight:700">Hover or focus this card ↑</span></button><p class="small muted" id="motion-status" role="status">Notice the lift, shadow, and pointer cursor.</p><div class="row"><span class="pill">0.2s → duration</span><span class="pill">ease → timing</span><span class="pill">-4px → upward</span></div></div>
+    <div class="code-box"><pre data-lang="css">.project-card {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}</pre></div>
+  </div>
+  <div class="bottom-note">Use motion to explain an action. Keep it subtle, show keyboard focus, and respect reduced-motion preferences.</div>
+</section>
+
+<section class="s" id="responsive" data-title="Responsive design: desktop and mobile" data-note="These are real isolated portfolio documents, each receiving the exact stylesheet. The desktop iframe has a 1050px CSS viewport, and the mobile iframe has a 360px CSS viewport, independent of the presentation scale. Compare the horizontal versus stacked navbar. The projects flex parent lays out three equal cards in a row on desktop and a column on mobile. Scroll either document to see the full page. Viewport meta is included.">
+  <div class="top"><span class="bdg">17 • Responsive design</span><h2>One page. A layout for every screen.</h2><p class="sub">Use a media query to change the rules when the viewport gets narrower.</p></div>
+  <div class="responsive-frames content">
+    <div class="browser-mock comparison-browser responsive-desktop"><div class="browser-bar"><div class="dots"><i></i><i></i><i></i></div><span class="browser-url">Desktop • 1050px CSS viewport</span></div><div class="device-label">Horizontal navbar • 3 project columns</div><div class="preview-window"><iframe data-portfolio="responsive-desktop" title="Desktop portfolio at 1050 pixels" sandbox></iframe></div></div>
+    <div class="browser-mock comparison-browser responsive-mobile"><div class="browser-bar"><span class="browser-url">Mobile • 360px</span></div><div class="device-label">Stacked navbar • 1 column</div><div class="preview-window"><iframe data-portfolio="responsive-mobile" title="Mobile portfolio at 360 pixels" sandbox></iframe></div></div>
+  </div>
+  <div class="bottom-note"><code>@media (max-width: 768px)</code> applies at <strong>768px and below</strong>. The content stays the same; the layout adapts.</div>
+</section>
+
+<section class="s" id="breakpoint" data-title="Interactive: resize through the 768px breakpoint" data-note="Move the slider through 769px and 768px to make the inclusive breakpoint visible. The iframe width is the actual CSS viewport width. At 768px and below both navbar and the projects flex parent use flex-direction column. At 769px the three equal cards return to a row. Test 360px as well. A breakpoint responds to content needs, not a specific phone brand.">
+  <div class="top"><span class="bdg">18 • Test the breakpoint</span><h2>Resize the page. Watch the rules switch.</h2></div>
+  <div class="g2 content stretch">
+    <div class="stack"><div class="code-box"><pre data-lang="css">@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .projects-grid {
+    flex-direction: column;
+  }
+}</pre></div><div class="card"><div class="range-row"><label for="viewport-width">viewport</label><input id="viewport-width" type="range" min="360" max="1050" value="1050"><output id="viewport-value">1050px</output></div><div class="demo-toolbar" style="margin:16px 0 0"><button type="button" class="btn-ui sec" data-width="360">360px</button><button type="button" class="btn-ui sec" data-width="768">768px</button><button type="button" class="btn-ui sec" data-width="769">769px</button><button type="button" class="btn-ui sec" data-width="1050">1050px</button></div></div></div>
+    <div class="stack"><div class="browser-mock comparison-browser fill"><div class="browser-bar"><div class="dots"><i></i><i></i><i></i></div><span class="browser-url" id="breakpoint-status">1050px • desktop rules</span></div><div class="preview-window" id="resize-window"><iframe id="resize-preview" data-portfolio="resize" title="Resizable portfolio preview" sandbox style="position:absolute;top:0;left:0;transform-origin:top left"></iframe></div></div><p class="small muted">In DevTools: turn on device mode, resize slowly, and look for horizontal scrolling or crowded navigation.</p></div>
+  </div>
+</section>
+
+<section class="s dark" id="break" data-title="Break and technical support" data-note="Use the presenter timer if needed. Mentors help with style.css paths, saved files, DevTools, and the viewport meta tag. Students return for the guided styling lab.">
+  <div class="bg-grid"></div><span class="bdg outline">Break &amp; refresh</span>
+  <div class="hero-content"><h2>Stretch. Recharge. Keep your tabs open.</h2><p class="sub" style="max-width:1000px">Mentors: help with stylesheet links, relative paths, and anything that still looks unstyled.</p><button class="btn-ui" type="button" data-timer="20">Start break timer</button><span class="small" style="color:#bae6fd">Up next → apply the toolkit to your Day 1 portfolio.</span></div>
+</section>
+
+<section class="s" id="checkpoints" data-title="Guided CSS lab: four styling checkpoints" data-note="Begin the guided lab. Complete the four checkpoints in order. Let students type in their own project; the last slide is the full reference. Mentor check: no one continues with an unlinked stylesheet.">
+  <div class="top"><span class="bdg teal">Guided Hands-on CSS Lab</span><h2>Four checkpoints. One responsive portfolio.</h2><p class="sub">Keep your Day 1 HTML. Build style.css in small, visible steps.</p></div>
+  <div class="checkpoints content">
+    <article class="card checkpoint"><div class="row"><div class="num">1</div></div><h3>Reset &amp; colors</h3><p>Link <code class="tag">style.css</code>. Add the universal reset, direct HEX colors, body typography, and <code class="tag">hr { display: none; }</code>.</p><p class="small muted">Done when the font, background, and spacing visibly change.</p><button type="button" class="btn-ui sec" data-jump="lab-base">Open checkpoint →</button></article>
+    <article class="card checkpoint"><div class="row"><div class="num">2</div></div><h3>Navbar &amp; hero</h3><p>Make the header sticky. Align <code class="tag">.navbar</code> with Flexbox. Center the hero, round the profile image, and style <code class="tag">.btn</code>.</p><p class="small muted">Done when the page has a clear visual introduction.</p><button type="button" class="btn-ui sec" data-jump="lab-hero">Open checkpoint →</button></article>
+    <article class="card checkpoint"><div class="row"><div class="num">3</div></div><h3>Skills &amp; projects</h3><p>Build flex pill badges in <code class="tag">.skills-list</code>. Use a flex row with <code class="tag">flex: 1</code> cards and a <code class="tag">translateY(-4px)</code> hover.</p><p class="small muted">Done when badges wrap and three project cards align.</p><button type="button" class="btn-ui sec" data-jump="lab-projects">Open checkpoint →</button></article>
+    <article class="card checkpoint"><div class="row"><div class="num">4</div></div><h3>Form &amp; mobile</h3><p>Style labels, inputs, and a dark footer. Add <code class="tag">@media (max-width: 768px)</code> for stacked navigation and cards.</p><p class="small muted">Done when the page works at 360px and on desktop.</p><button type="button" class="btn-ui sec" data-jump="lab-mobile">Open checkpoint →</button></article>
+  </div>
+</section>
+
+<section class="s" id="lab-base" data-title="Checkpoint 1: link, reset and colors" data-note="Open the existing Day 1 index.html. Create style.css beside it, and add only the displayed link inside the existing head. Keep every existing HTML tag, class, ID, and image path. Verify href matches style.css exactly. Use direct HEX values in each declaration as shown in reference tab 1. Add the universal reset including font-family, html smooth scrolling, body background, text color and line height, hr hiding, container sizing, and h2 spacing. The snippet is a focused starting point; the full stylesheet is in the final reference.">
+  <div class="top"><span class="bdg teal">Checkpoint 1 / 4</span><h2>Start with a predictable canvas.</h2></div>
+  <div class="g2 content stretch">
+    <article class="card stack"><div class="lab-steps"><div class="lab-step"><span>Open your existing Day 1 <code>index.html</code>. Create <code>style.css</code> beside it.</span></div><div class="lab-step"><span>Add this link inside its existing <code>&lt;head&gt;</code>. Keep every tag, class, and ID.</span></div></div><div class="code-box compact"><pre data-lang="html">&lt;link rel="stylesheet" href="style.css"&gt;</pre></div><p class="small">In <code>style.css</code>: reset spacing and box sizing, set the font and direct HEX colors, then style body, .container, and h2. Hide the old &lt;hr&gt; lines.</p><div class="bottom-note"><strong>Check:</strong> the background, font, and spacing change. Your Day 1 content stays in place.</div><button class="btn-ui sec" type="button" data-reference="1">View full base styles →</button></article>
+    <div class="code-box compact"><div class="code-head"><span>style.css • focused starting point</span></div><pre data-lang="css">* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  line-height: 1.6;
+}
+hr { display: none; }</pre></div>
+  </div>
+</section>
+
+<section class="s" id="lab-hero" data-title="Checkpoint 2: sticky navbar and centered hero" data-note="Follow full reference tab 1 for header, navbar, nav links, hero, profile image, highlight, and button. Check the real profile photo path; the included preview uses a local illustrated placeholder. A sticky header sticks inside its containing scroll area. Ensure the hero h1 remains readable and the contact button is an anchor.">
+  <div class="top"><span class="bdg teal">Checkpoint 2 / 4</span><h2>Give your portfolio a clear first impression.</h2></div>
+  <div class="g2 content stretch">
+    <div class="stack"><article class="card lab-steps"><div class="lab-step">Style the white, sticky header with a subtle bottom border.</div><div class="lab-step">Use <strong>space-between + center</strong> on .navbar; remove list bullets and link underlines.</div><div class="lab-step">Stack and center the hero. Crop the photo into a 170px circle.</div><div class="lab-step">Make .btn a clear call to action with a hover color.</div></article><button type="button" class="btn-ui sec" data-reference="1">View navbar &amp; hero styles →</button></div>
+    <div class="browser-mock comparison-browser"><div class="browser-bar"><span class="browser-url">Checkpoint target • navbar + hero</span></div><div class="preview-window"><iframe data-portfolio="hero" class="portfolio-frame" title="Styled navbar and hero checkpoint target" sandbox></iframe></div></div>
+  </div>
+  <div class="bottom-note"><strong>Check:</strong> the photo loads, the hero content is centered, and the navigation is aligned on desktop.</div>
+</section>
+
+<section class="s" id="lab-projects" data-title="Checkpoint 3: skill pills and project cards" data-note="Show list-style none, wrapping pills, and display flex with a 1.5rem gap on the projects parent. Set flex 1 on each project-card so all three cards share the available row equally. Each card also uses Flexbox in a column to arrange its heading, description, and link. Add a 4px hover lift. Open reference tab 2 for the complete styles. In the mobile checkpoint, change the projects parent to flex-direction column.">
+  <div class="top"><span class="bdg teal">Checkpoint 3 / 4</span><h2>Turn lists and articles into reusable components.</h2></div>
+  <div class="g2 content stretch">
+    <div class="stack"><article class="card"><h3>Skills → flexible pill badges</h3><ul class="skills-preview"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Git &amp; GitHub</li></ul><p class="small muted">No bullets. Centered. A clean gap. Rounded with 999px.</p></article><article class="card"><h3>Projects → Flexbox at both levels</h3><p class="small" style="margin:12px 0">The parent arranges a row. <code>flex: 1</code> gives every card an equal share. Each card stacks its heading, description, and link.</p><div class="row"><span class="pill">flex: 1</span><span class="pill">gap: 1.5rem</span><span class="pill">lift: -4px</span></div></article><button type="button" class="btn-ui sec" data-reference="2">View skills &amp; projects styles →</button></div>
+    <div class="code-box lab-projects-code"><pre data-lang="css">.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+.projects-grid {
+  display: flex;
+  gap: 1.5rem;
+}
+.project-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.project-card:hover {
+  transform: translateY(-4px);
+}</pre></div>
+  </div>
+</section>
+
+<section class="s" id="lab-mobile" data-title="Checkpoint 4: form, footer and mobile" data-note="Use full reference tab 3. Labels remain associated with inputs. Focus changes the input border color in the exact reference CSS; the deck demo adds a visible outline. The form only demonstrates native required/email validation; it does not send messages. At 768px and below set flex-direction column on both navbar and projects-grid to stack the navigation and project cards. Add the viewport meta tag if missing.">
+  <div class="top"><span class="bdg teal">Checkpoint 4 / 4</span><h2>Finish the page — then check the small screen.</h2></div>
+  <div class="g2 content stretch">
+    <div class="stack"><article class="card lab-steps"><div class="lab-step">Center #contact-form at max-width: 550px; add padding and a card border.</div><div class="lab-step">Stack labels and fields in .form-group. Give inputs a clear focus state.</div><div class="lab-step">Use a dark footer with centered social links.</div><div class="lab-step">Add the 768px media query. Test 360px, 768px, and desktop.</div></article><div class="code-box compact"><pre data-lang="html">&lt;meta name="viewport"
+      content="width=device-width, initial-scale=1.0"&gt;</pre></div><button type="button" class="btn-ui sec" data-reference="3">View form, footer &amp; responsive styles →</button></div>
+    <form class="form-preview" id="form-demo"><h3>Contact Me</h3><label for="practice-name">Full Name<input id="practice-name" type="text" placeholder="Your name" required autocomplete="name"></label><label for="practice-email">Email Address<input id="practice-email" type="email" placeholder="name@example.com" required autocomplete="email"></label><label for="practice-message">Message<textarea id="practice-message" rows="3" placeholder="Write your message…" required></textarea></label><button type="submit">Try native validation</button><p class="tiny muted" id="form-status" role="status">Practice form • demonstrates focus and validation.</p></form>
+  </div>
+</section>
+
+<section class="s" id="mentoring" data-title="Custom polish and mentor review" data-note="Use this phase for individual support. Mentors verify all four cards. Personalization should preserve readable contrast, clear focus, and working mobile layouts. Suggested challenge: change the direct HEX colors in links and buttons, improve hover states, and check real image paths. Encourage students to explain one CSS decision to a partner.">
+  <div class="top"><span class="bdg amber">Custom polish &amp; mentoring</span><h2>Make it yours. Check it with a mentor.</h2></div>
+  <div class="mentor-grid content">
+    <article class="card"><div class="num">✓</div><div><h3>Linked &amp; loading</h3><p>style.css is linked correctly. Images use relative paths. The console and Network panel show no missing local files.</p></div></article>
+    <article class="card"><div class="num">✓</div><div><h3>Aligned &amp; readable</h3><p>Navbar and cards align. Text has breathing room. Borders, padding, and the palette feel consistent.</p></div></article>
+    <article class="card"><div class="num">✓</div><div><h3>Responsive &amp; usable</h3><p>Check 360px and desktop: no horizontal scrolling, stacked mobile cards, visible focus, and readable navigation.</p></div></article>
+    <article class="card"><div class="num">✓</div><div><h3>Personal &amp; polished</h3><p>Use your own content, photo, and primary color. Give interactive links and buttons a clear hover or focus response.</p></div></article>
+  </div>
+  <div class="bottom-note"><strong>Optional challenge:</strong> explain one CSS decision to a partner, then improve one thing without changing the HTML structure.</div>
+</section>
+
+<section class="s" id="quiz" data-title="Quick check: can you explain the layout?" data-note="Use these three questions in the wrap-up. Let students vote before revealing each answer. Discuss why padding is inside, align-items uses the cross axis even in a column, and max-width 768 includes exactly 768.">
+  <div class="top"><span class="bdg">Quick check</span><h2>Three choices. Explain your reasoning.</h2></div>
+  <div class="g3 content stretch">
+    <article class="quiz-q" data-quiz="box"><span class="pill">01 • Spacing</span><p>Which property adds space between content and its border?</p><button class="q-opt" type="button" data-answer="wrong">margin</button><button class="q-opt" type="button" data-answer="correct">padding</button><button class="q-opt" type="button" data-answer="wrong">gap</button><div class="quiz-feedback" role="status"></div></article>
+    <article class="quiz-q" data-quiz="axis"><span class="pill">02 • Flexbox</span><p>Which property aligns items along the cross axis?</p><button class="q-opt" type="button" data-answer="wrong">justify-content</button><button class="q-opt" type="button" data-answer="wrong">flex-direction</button><button class="q-opt" type="button" data-answer="correct">align-items</button><div class="quiz-feedback" role="status"></div></article>
+    <article class="quiz-q" data-quiz="media"><span class="pill">03 • Mobile</span><p>Does max-width: 768px apply at a viewport width of exactly 768px?</p><button class="q-opt" type="button" data-answer="correct">Yes, 768px is included.</button><button class="q-opt" type="button" data-answer="wrong">No, only below 768px.</button><button class="q-opt" type="button" data-answer="wrong">Only on a phone.</button><div class="quiz-feedback" role="status"></div></article>
+  </div>
+</section>
+
+<section class="s dark" id="wrap-up" data-title="Wrap-up: styled today, interactive tomorrow" data-note="Showcase 2–3 student pages in the remaining wrap-up time. Each student shares one before/after improvement. Homework: refine the palette and hover states, test mobile, and bring the finished index.html plus style.css for Day 3. Next day introduces JavaScript and the DOM. The following and final slide is the full CSS reference for copying.">
+  <div class="bg-grid"></div><div class="top"><span class="bdg cyan">Day 2 complete • ready for Day 3</span><h2>You gave your HTML a visual language.</h2><p class="sub" style="color:#cbd5e1">Selectors → typography → spacing → layout → responsive polish.</p></div>
+  <div class="closing-grid content" style="align-content:center"><article class="card"><h3>Show your before &amp; after</h3><p>2–3 volunteers: share your page and one CSS decision that made it better.</p></article><article class="card"><h3>Bring both files tomorrow</h3><p>Keep <code>index.html</code>, <code>style.css</code>, and your images together. Refine colors and hover states at home.</p></article><article class="card"><h3>Today → appearance &amp; layout</h3><p>Your portfolio has a consistent palette, clear sections, and a mobile view.</p></article><article class="card"><h3>Tomorrow → JavaScript &amp; the DOM</h3><p>Respond to actions, change page content, and bring your interface to life.</p></article></div>
+  <div class="hero-footer"><span>IEEE Aswan Student Branch — Web Technical Team</span><span>Next slide → complete style.css reference</span></div>
+</section>
+
+<section class="s" id="portfolio-reference" data-title="Live Code Reference: complete style.css" data-note="The three tabs concatenate into one complete style.css, in order. Copy code copies the whole selected tab, including every page. Previous/Next code changes only the visible page. Download style.css gives the full file. The preview uses the same Day 1 portfolio markup and exact stylesheet. Pagination keeps code readable on the 16:9 stage.">
+  <div class="top"><span class="bdg teal">Live Code Reference • complete portfolio stylesheet</span><h2>Your complete <span style="color:#00629b">style.css</span>, ready for Day 3.</h2></div>
+  <div class="reference-toolbar"><div class="row" role="tablist" aria-label="Stylesheet sections"><button type="button" class="btn-ui sec active" id="bp-1" role="tab" aria-selected="true" aria-controls="bp-code" tabindex="0" data-tab="1">1. Base, Navbar &amp; Hero</button><button type="button" class="btn-ui sec" id="bp-2" role="tab" aria-selected="false" aria-controls="bp-code" tabindex="-1" data-tab="2">2. Skills &amp; Projects</button><button type="button" class="btn-ui sec" id="bp-3" role="tab" aria-selected="false" aria-controls="bp-code" tabindex="-1" data-tab="3">3. Contact, Footer &amp; Mobile</button></div><div class="row"><a href="assets/portfolio.css" download="style.css" class="download-link">Download style.css ↓</a><button type="button" class="btn-ui" id="copy-bp-btn">Copy code</button></div></div>
+  <div class="code-box" id="bp-code" role="tabpanel" aria-labelledby="bp-1"><div class="code-head"><span>style.css • vanilla CSS3</span><div class="bp-pages" role="group" aria-label="Reference code pages"><button type="button" class="btn-ui sec bp-page-button" id="bp-page-prev">← Previous code</button><span id="bp-page-status" role="status" aria-live="polite"></span><button type="button" class="btn-ui sec bp-page-button" id="bp-page-next">Next code →</button></div></div><pre id="bp-source" tabindex="0" aria-label="CSS code"></pre></div>
+  <div class="reference-foot"><span id="copy-status" role="status">Copy each tab in order → one complete style.css. Copy includes every code page.</span><a href="assets/portfolio.html" target="_blank" rel="noopener">Open the finished portfolio ↗</a></div>
+</section>
+
+</div></main>
+<nav id="bar" aria-label="Presentation controls">
+  <button type="button" id="btn-prev" title="Previous (ArrowLeft / PageUp)">← Previous</button><span id="ct" role="status" aria-live="polite">1 / 34</span><button type="button" id="btn-next" title="Next (Space / ArrowRight)">Next →</button><b aria-hidden="true"></b><button type="button" id="btn-ov" title="Slide overview (O)" aria-expanded="false">Slides (O)</button><button type="button" id="btn-notes" title="Speaker notes (S)" aria-expanded="false">Notes (S)</button><button type="button" id="btn-timer" title="Workshop timer (T)" aria-expanded="false">Timer (T)</button><button type="button" id="btn-fs" title="Fullscreen (F)">Fullscreen (F)</button>
+</nav>
+<script id="reference-data" type="application/json">{"tabs": {"1": "/* 1. Reset & Base Styles */\n* {\n  margin: 0;\n  padding: 0;\n  box-sizing: border-box;\n  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n}\n\nhtml {\n  scroll-behavior: smooth;\n}\n\nbody {\n  background-color: #f8fafc;\n  color: #0f172a;\n  line-height: 1.6;\n}\n\nhr {\n  display: none;\n}\n\n.container {\n  scroll-margin-top: 7rem;\n  max-width: 1050px;\n  margin: 0 auto;\n  padding: 4rem 1.5rem;\n}\n\nh2 {\n  text-align: center;\n  font-size: 2rem;\n  margin-bottom: 2rem;\n}\n\n/* 2. Header & Navbar */\nheader {\n  background-color: #ffffff;\n  border-bottom: 1px solid #e2e8f0;\n  position: sticky;\n  top: 0;\n  z-index: 100;\n}\n\n.navbar {\n  max-width: 1050px;\n  margin: 0 auto;\n  padding: 1rem 1.5rem;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n.logo {\n  font-size: 1.35rem;\n  font-weight: 700;\n  color: #2563eb;\n  text-decoration: none;\n}\n\n.nav-links {\n  display: flex;\n  list-style: none;\n  gap: 1.5rem;\n}\n\n.nav-links a {\n  text-decoration: none;\n  color: #0f172a;\n  font-weight: 500;\n  transition: color 0.2s ease;\n}\n\n.nav-links a:hover {\n  color: #2563eb;\n}\n\n/* 3. Hero Section */\n#hero {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n  gap: 1.25rem;\n  background-color: #ffffff;\n  border-bottom: 1px solid #e2e8f0;\n}\n\n.profile-image {\n  width: 170px;\n  height: 170px;\n  border-radius: 50%;\n  object-fit: cover;\n  border: 4px solid #2563eb;\n}\n\n#hero h1 {\n  font-size: 2.4rem;\n}\n\n.highlight {\n  color: #2563eb;\n}\n\n#hero p {\n  max-width: 600px;\n  color: #475569;\n  font-size: 1.1rem;\n}\n\n.btn {\n  display: inline-block;\n  background-color: #2563eb;\n  color: #ffffff;\n  text-decoration: none;\n  padding: 0.75rem 1.75rem;\n  border: none;\n  border-radius: 8px;\n  font-size: 1rem;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background-color 0.2s ease;\n}\n\n.btn:hover {\n  background-color: #1d4ed8;\n}", "2": "/* 4. Skills Section */\n.skills-list {\n  list-style: none;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  gap: 1rem;\n}\n\n.skills-list li {\n  background-color: #ffffff;\n  border: 1px solid #e2e8f0;\n  padding: 0.75rem 1.5rem;\n  border-radius: 999px;\n  font-weight: 600;\n  color: #2563eb;\n}\n\n/* 5. Projects Section */\n.projects-grid {\n  display: flex;\n  gap: 1.5rem;\n}\n\n.project-card {\n  flex: 1;\n  background-color: #ffffff;\n  border: 1px solid #e2e8f0;\n  border-radius: 12px;\n  padding: 1.5rem;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  gap: 1rem;\n  transition: transform 0.2s ease;\n}\n\n.project-card:hover {\n  transform: translateY(-4px);\n}\n\n.project-card h3 {\n  color: #2563eb;\n}\n\n.project-card p {\n  color: #475569;\n}\n\n.project-link {\n  color: #2563eb;\n  text-decoration: none;\n  font-weight: 600;\n}\n\n.project-link:hover {\n  text-decoration: underline;\n}", "3": "/* 6. Contact Form */\n#contact-form {\n  max-width: 550px;\n  margin: 0 auto;\n  background-color: #ffffff;\n  border: 1px solid #e2e8f0;\n  padding: 2rem;\n  border-radius: 12px;\n  display: flex;\n  flex-direction: column;\n  gap: 1.25rem;\n}\n\n.form-group {\n  display: flex;\n  flex-direction: column;\n  gap: 0.4rem;\n}\n\n.form-group label {\n  font-weight: 600;\n  font-size: 0.95rem;\n}\n\n.form-group input,\n.form-group textarea {\n  width: 100%;\n  padding: 0.75rem;\n  border: 1px solid #e2e8f0;\n  border-radius: 8px;\n  font-size: 1rem;\n}\n\n.form-group input:focus,\n.form-group textarea:focus {\n  outline: none;\n  border-color: #2563eb;\n}\n\n/* 7. Footer */\nfooter {\n  background-color: #0f172a;\n  color: #ffffff;\n  text-align: center;\n  padding: 2rem 1rem;\n  display: flex;\n  flex-direction: column;\n  gap: 0.75rem;\n}\n\n.social-links {\n  list-style: none;\n  display: flex;\n  justify-content: center;\n  gap: 1.5rem;\n}\n\n.social-links a {\n  color: #cbd5e1;\n  text-decoration: none;\n}\n\n.social-links a:hover {\n  color: #ffffff;\n}\n\n/* 8. Responsive Design */\n@media (max-width: 768px) {\n  .navbar {\n    flex-direction: column;\n    gap: 0.75rem;\n  }\n\n  .projects-grid {\n    flex-direction: column;\n  }\n}"}, "portfolio": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Your Name - Portfolio</title>\n  <link rel=\"stylesheet\" href=\"portfolio.css\">\n</head>\n<body>\n\n  <header id=\"top\">\n    <nav class=\"navbar\">\n      <a href=\"#top\" class=\"logo\">Your Name</a>\n      <ul class=\"nav-links\">\n        <li><a href=\"#hero\">About</a></li>\n        <li><a href=\"#skills\">Skills</a></li>\n        <li><a href=\"#projects\">Projects</a></li>\n        <li><a href=\"#contact\">Contact</a></li>\n      </ul>\n    </nav>\n  </header>\n\n  <main>\n    <section id=\"hero\" class=\"container\">\n      <img src=\"profile.svg\" alt=\"Profile portrait of Your Name\" width=\"180\" class=\"profile-image\">\n      <h1>Hi, I'm <span class=\"highlight\">Your Name</span></h1>\n      <p>\n        I am a <strong>Frontend Web Developer</strong> passionate about building clean, accessible, and user-friendly websites.\n      </p>\n      <a href=\"#contact\" class=\"btn\">Contact Me</a>\n    </section>\n\n    <hr>\n    <section id=\"skills\" class=\"container\">\n      <h2>My Skills</h2>\n      <ul class=\"skills-list\">\n        <li>HTML5</li>\n        <li>CSS3</li>\n        <li>JavaScript</li>\n        <li>Git & GitHub</li>\n      </ul>\n    </section>\n\n    <hr>\n\n    <section id=\"projects\" class=\"container\">\n      <h2>My Projects</h2>\n      <div class=\"projects-grid\">\n        <article class=\"project-card\">\n          <h3>Personal Portfolio</h3>\n          <p>A semantic personal website built with clean HTML5, modern CSS3, and interactive JavaScript.</p>\n          <a href=\"https://github.com\" target=\"_blank\" class=\"project-link\">View Project →</a>\n        </article>\n\n        <article class=\"project-card\">\n          <h3>Restaurant Landing Page</h3>\n          <p>A structured menu and reservation page organized with semantic tags, Flexbox, and accessible forms.</p>\n          <a href=\"https://github.com\" target=\"_blank\" class=\"project-link\">View Project →</a>\n        </article>\n\n        <article class=\"project-card\">\n          <h3>Tech Workshop Guide</h3>\n          <p>An educational webpage introducing web fundamentals using clear headings and responsive cards.</p>\n          <a href=\"https://github.com\" target=\"_blank\" class=\"project-link\">View Project →</a>\n        </article>\n      </div>\n    </section>\n\n    <hr>\n    <section id=\"contact\" class=\"container\">\n      <h2>Contact Me</h2>\n      <form id=\"contact-form\">\n        <div class=\"form-group\">\n          <label for=\"user-name\">Full Name</label>\n          <input type=\"text\" id=\"user-name\" name=\"name\" placeholder=\"Enter your name\" required>\n        </div>\n\n        <div class=\"form-group\">\n          <label for=\"user-email\">Email Address</label>\n          <input type=\"email\" id=\"user-email\" name=\"email\" placeholder=\"name@example.com\" required>\n        </div>\n\n        <div class=\"form-group\">\n          <label for=\"user-message\">Message</label>\n          <textarea id=\"user-message\" name=\"message\" rows=\"4\" placeholder=\"Write your message here...\" required></textarea>\n        </div>\n\n        <button type=\"submit\" class=\"btn\">Send Message</button>\n      </form>\n    </section>\n  </main>\n\n  <hr>\n\n  <footer>\n    <p>© 2026 Your Name. All rights reserved.</p>\n    <ul class=\"social-links\">\n      <li><a href=\"https://github.com\" target=\"_blank\">GitHub</a></li>\n      <li><a href=\"https://linkedin.com\" target=\"_blank\">LinkedIn</a></li>\n    </ul>\n  </footer>\n\n</body>\n</html>", "avatar": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"300\" height=\"300\" viewBox=\"0 0 300 300\"><defs><linearGradient id=\"bg\" x2=\"1\" y2=\"1\"><stop stop-color=\"#dbeafe\"/><stop offset=\"1\" stop-color=\"#bfdbfe\"/></linearGradient></defs><rect width=\"300\" height=\"300\" fill=\"url(#bg)\"/><circle cx=\"150\" cy=\"115\" r=\"53\" fill=\"#2563eb\"/><path d=\"M42 300v-27a108 108 0 0 1 216 0v27\" fill=\"#1d4ed8\"/><path d=\"m112 233-24 22 24 22m76-44 24 22-24 22m-25-53-25 64\" fill=\"none\" stroke=\"#dbeafe\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n"}</script>
+<script src="assets/day2.js"></script>
+</body>
+</html>
