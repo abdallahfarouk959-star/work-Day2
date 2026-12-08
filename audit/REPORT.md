@@ -1,5 +1,9 @@
 # Day 1 and Day 2 cumulative audit
 
+## Day 2 targeted verification — 8 December 2026
+
+Checked the current Day 2 deck in headless Chrome. All 34 slides and 34 overview entries are present; the Flexbox concept slide immediately precedes the existing playground. The intro contains only its animation iframe, and Next, ArrowRight, and Space each advance to the cover. Selector modes match 2 paragraphs, 2 cards, 1 unique heading, and 0/1 buttons with hover off/on; computed styles confirm the intended colors and hover transform. No slide bounds violations or unintended card/code panel overflow were found at 1600 × 900, 1920 × 1080, 1366 × 768, and 1280 × 720. Curriculum sources contain no CSS custom property references or root declaration blocks; internal presentation theme styles are excluded.
+
 Verified on 7 December 2026. **51/51 browser checks passed.** Day 1 has 28 slides; Day 2 has 34. All 62 slides fit the 1600 x 900 stage with no unintended slide or panel overflow at 1600 x 900, 1920 x 1080, 1366 x 768, and 1280 x 720 browser viewports.
 
 ## Removed workshop timing labels
@@ -28,7 +32,7 @@ Every slide, overview title, speaker note, title attribute, and accessibility la
 
 Checkpoint number headers retain their step number; duration pills are deleted. Day 2 detail badges read `Checkpoint 1 / 4` through `Checkpoint 4 / 4`. The lab banners read `HTML5 Hands-on Lab • personalize at each checkpoint` and `Guided Hands-on CSS Lab`. Break buttons read `Start break timer`. Timing prompts were also removed from notes so they do not reappear in the notes drawer.
 
-**Preserved:** the `Timer (T)` toolbar button, presenter timer presets/countdown, CSS transition values such as `0.2s`, the five-day roadmap, and the portfolio copyright year. These are presenter controls, taught CSS behavior, or content rather than workshop allocations.
+**Preserved:** the `Timer (T)` toolbar button, presenter timer presets/countdown, CSS transition values such as `0.2s`, the six-day roadmap, and the portfolio copyright year. These are presenter controls, taught CSS behavior, or content rather than workshop allocations.
 
 The complete source replacement log is [source-replacements.json](source-replacements.json); the slide-level label inventory is [removed-time-labels.json](removed-time-labels.json).
 

@@ -74,7 +74,7 @@ slides.forEach((slide, i) => {
   item.type = 'button';
   item.className = 'ov-item';
   item.innerHTML = `<span class="ov-num">${String(i + 1).padStart(2, '0')} / ${slides.length}${i === 0 ? ' · INTRO' : ''}</span><span class="ov-title">${escapeHtml(slide.dataset.title)}</span>`;
-  item.addEventListener('click', () => { toggleOverview(false); go(i, true); $('btn-ov').focus(); });
+  item.addEventListener('click', () => { toggleOverview(false); go(i, slide.id !== 'roadmap'); if (slide.id !== 'roadmap') $('btn-ov').focus(); });
   $('ov-grid').appendChild(item);
 });
 
@@ -102,6 +102,11 @@ function updateUI() {
   });
   $('btn-prev').disabled = idx === 0;
   $('btn-next').disabled = idx === slides.length - 1 && !slides[idx].querySelector('.step:not(.vis)');
+  document.querySelectorAll('.road-step.step').forEach(step => {
+    const visible = step.classList.contains('vis');
+    step.inert = !visible;
+    step.setAttribute('aria-hidden', String(!visible));
+  });
 }
 
 function go(newIdx, revealAll = false) {
@@ -117,6 +122,7 @@ function go(newIdx, revealAll = false) {
   updateUI();
   try { history.replaceState(null, '', '#' + slides[idx].id); } catch { /* Navigation still works for local files. */ }
   fitPortfolioPreviews();
+  if (slides[idx].id === 'roadmap') slides[idx].focus({preventScroll: true});
 }
 
 function next() {
@@ -124,8 +130,12 @@ function next() {
   if (hidden) { hidden.classList.add('vis'); updateUI(); }
   else if (idx < slides.length - 1) go(idx + 1);
 }
-function prev() { if (idx > 0) go(idx - 1, true); }
-function jumpTo(id) { const index = slides.findIndex(slide => slide.id === id); if (index >= 0) go(index, true); }
+function prev() {
+  const revealed = slides[idx].id === 'roadmap' ? [...slides[idx].querySelectorAll('.road-step.step.vis')].pop() : null;
+  if (revealed) { revealed.classList.remove('vis'); updateUI(); }
+  else if (idx > 0) go(idx - 1, true);
+}
+function jumpTo(id) { const index = slides.findIndex(slide => slide.id === id); if (index >= 0) go(index, id !== 'roadmap'); }
 
 function toggleOverview(force) {
   const show = typeof force === 'boolean' ? force : !$('overview').classList.contains('show');
@@ -480,5 +490,5 @@ document.querySelectorAll('[data-quiz] .q-opt').forEach(button => button.onclick
 
 setSelectorMode('tag'); setPalette('#2563eb'); setNavbarLayer(true); setOverflowMode('visible'); renderBox(); renderFlex(); renderSw(); setBlueprint(1);
 const initialSlide = slides.findIndex(slide => '#' + slide.id === location.hash);
-if (initialSlide > 0) go(initialSlide,true); else updateUI();
+if (initialSlide > 0) go(initialSlide,slides[initialSlide].id !== 'roadmap'); else updateUI();
 syncFullscreen();
