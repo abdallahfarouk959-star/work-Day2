@@ -1,0 +1,38 @@
+{
+  "deck": "day-3",
+  "browser_launched": false,
+  "checks": {
+    "html5_parser": "pass",
+    "javascript_syntax": "pass",
+    "css_delimiters_and_declarations": "pass",
+    "asset_paths": "pass",
+    "runtime_ids": "pass",
+    "unique_ids": "pass",
+    "speaker_notes": "pass",
+    "roadmap": "pass",
+    "no_forbidden_branding": "pass",
+    "no_visible_slide_durations": "pass",
+    "student_code_constraints": "pass",
+    "css_constraints": "pass",
+    "copied_logo_and_intro_hashes": "pass",
+    "programming_visualizer_placement": "pass",
+    "no_status_badges": "pass",
+    "no_arabic": "pass",
+    "data_types_overview_placement": "pass",
+    "original_typeof_code_preserved": "pass",
+    "exact_typeof_console_output": "pass",
+    "error_overview_placement": "pass"
+  },
+  "counts": {
+    "html_files": 2,
+    "css_files": 2,
+    "js_files": 1,
+    "inline_scripts": 1,
+    "student_snippets": 29,
+    "local_asset_paths": 4,
+    "slides": 30,
+    "speaker_notes": 30,
+    "prediction_toggles": 26
+  },
+  "limits": "No browser, screenshots, or rendering tests. CSS verification checks block/declaration structure; visual layout is not browser-verified. Original intro animation is preserved unchanged."
+}
