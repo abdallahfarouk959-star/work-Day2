@@ -480,12 +480,29 @@ function renderViewport() {
 $('viewport-width').oninput = renderViewport;
 document.querySelectorAll('[data-width]').forEach(button => button.onclick = () => { $('viewport-width').value = button.dataset.width; renderViewport(); });
 $('form-demo').onsubmit = event => { event.preventDefault(); $('form-status').textContent = `Thanks, ${$('practice-name').value.trim()}! Your fields passed native browser validation. This practice form does not send a message.`; };
-const explanations = {box:'Padding is inside the border. Margin is outside; gap separates layout items.',axis:'align-items follows the cross axis. It becomes horizontal in a column layout.',media:'max-width includes its limit: the query matches 768px and every smaller width.'};
+const explanations = {
+  sizing: 'box-sizing: border-box includes padding and border inside the declared width.',
+  box: 'padding creates inner breathing room inside the border; margin pushes outside.',
+  sticky: 'scroll-margin-top offsets anchor jumps so the sticky header does not cover section titles.',
+  axis: 'align-items controls cross-axis alignment; justify-content controls the main axis.',
+  specificity: 'An ID selector (#hero) has higher specificity than a class selector (.container).',
+  pill: 'A large border-radius like 999px rounds the left and right ends into a capsule pill.',
+  media: 'max-width: 768px means viewport width <= 768px, so 768px itself matches.'
+};
+const quizHints = {
+  sizing: 'whether padding and borders count inside the declared width.',
+  box: 'the space inside the border.',
+  sticky: 'where a section heading lands after an anchor jump.',
+  axis: 'the axis perpendicular to the main axis.',
+  specificity: 'the priority of an ID compared with a class.',
+  pill: 'the property that rounds the corners.',
+  media: 'whether a maximum includes its endpoint.'
+};
 document.querySelectorAll('[data-quiz] .q-opt').forEach(button => button.onclick = () => {
   const question = button.closest('[data-quiz]'), correct = button.dataset.answer === 'correct';
   question.querySelectorAll('.q-opt').forEach(option => { option.classList.remove('correct','wrong'); option.setAttribute('aria-pressed',String(option === button)); });
   button.classList.add(correct ? 'correct' : 'wrong');
-  question.querySelector('.quiz-feedback').textContent = correct ? '✓ ' + explanations[question.dataset.quiz] : 'Try again. Think about ' + ({box:'the space inside the border.',axis:'the axis perpendicular to the main axis.',media:'whether a maximum includes its endpoint.'})[question.dataset.quiz];
+  question.querySelector('.quiz-feedback').textContent = correct ? '✓ ' + explanations[question.dataset.quiz] : 'Try again. Think about ' + quizHints[question.dataset.quiz];
 });
 
 setSelectorMode('tag'); setPalette('#2563eb'); setNavbarLayer(true); setOverflowMode('visible'); renderBox(); renderFlex(); renderSw(); setBlueprint(1);
