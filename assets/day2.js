@@ -315,9 +315,9 @@ async function copyBlueprint() {
   }
 }
 document.querySelectorAll('[data-tab]').forEach(button => button.onclick = () => setBlueprint(Number(button.dataset.tab)));
-$('bp-page-prev').onclick = () => changeBlueprintPage(-1);
-$('bp-page-next').onclick = () => changeBlueprintPage(1);
-$('copy-bp-btn').onclick = copyBlueprint;
+if ($('bp-page-prev')) $('bp-page-prev').onclick = () => changeBlueprintPage(-1);
+if ($('bp-page-next')) $('bp-page-next').onclick = () => changeBlueprintPage(1);
+if ($('copy-bp-btn')) $('copy-bp-btn').onclick = copyBlueprint;
 document.querySelectorAll('[data-jump]').forEach(button => button.onclick = () => jumpTo(button.dataset.jump));
 document.querySelectorAll('[data-reference]').forEach(button => button.onclick = () => { setBlueprint(Number(button.dataset.reference)); jumpTo('portfolio-reference'); });
 
@@ -348,7 +348,7 @@ function fitFrame(frame, width) {
 function fitPortfolioPreviews() {
   document.querySelectorAll('iframe[data-portfolio="responsive-desktop"]').forEach(frame => fitFrame(frame,1050));
   document.querySelectorAll('iframe[data-portfolio="responsive-mobile"]').forEach(frame => fitFrame(frame,360));
-  fitFrame($('resize-preview'),Number($('viewport-width').value));
+  if ($('resize-preview')) fitFrame($('resize-preview'),Number($('viewport-width').value));
 }
 let cssEnabled = true;
 $('style-toggle').onclick = () => {
@@ -417,7 +417,7 @@ function renderBox() {
   $('box-measure').textContent = `Border-box width: ${240 + 2 * padding + 2 * border}px. With margins: ${240 + 2 * padding + 2 * border + 2 * margin}px.`;
 }
 ['box-padding','box-border','box-margin'].forEach(id => $(id).oninput = renderBox);
-$('hr-toggle').onclick = () => {
+if ($('hr-toggle')) $('hr-toggle').onclick = () => {
   const hidden = $('display-hr').style.display === 'none';
   $('display-hr').style.display = hidden ? 'block' : 'none';
   $('hr-toggle').textContent = hidden ? 'Hide <hr>' : 'Show <hr>';
@@ -435,8 +435,8 @@ function renderFlex() {
   $('cross-axis').style.borderColor = direction === 'row' ? '#0d9488' : '#00629b';
   $('flex-code').innerHTML = highlightCss(`.parent {\n  display: flex; flex-direction: ${direction}; gap: ${gap}px;\n  justify-content: ${justify}; align-items: ${align};\n}`);
 }
-['flex-justify','flex-align','flex-direction','flex-gap'].forEach(id => $(id).oninput = renderFlex);
-$('flex-reset').onclick = () => { $('flex-justify').value = 'flex-start'; $('flex-align').value = 'center'; $('flex-direction').value = 'row'; $('flex-gap').value = '16'; renderFlex(); };
+['flex-justify','flex-align','flex-direction','flex-gap'].forEach(id => { if ($(id)) $(id).oninput = renderFlex; });
+if ($('flex-reset')) $('flex-reset').onclick = () => { $('flex-justify').value = 'flex-start'; $('flex-align').value = 'center'; $('flex-direction').value = 'row'; $('flex-gap').value = '16'; renderFlex(); };
 function setNavbarLayer(inFront) {
   $('scroll-header').style.zIndex = inFront ? '100' : '0';
   $('scroll-z-value').textContent = `z-index: ${inFront ? 100 : 0}`;
@@ -449,7 +449,7 @@ function setNavbarLayer(inFront) {
   // Keep the overlap visible when students compare the two layer orders.
   $('scroll-demo').scrollTop = $('scroll-layer').offsetTop - $('scroll-header').offsetHeight / 2;
 }
-$('z-toggle').onclick = () => setNavbarLayer($('z-toggle').getAttribute('aria-pressed') !== 'true');
+if ($('z-toggle')) $('z-toggle').onclick = () => setNavbarLayer($('z-toggle').getAttribute('aria-pressed') !== 'true');
 const overflowModes = {
   visible: ['visible (default):', 'Extra image and text spill outside the card border.'],
   hidden: ['hidden:', 'Extra content is clipped. The image follows the rounded corners.'],
@@ -469,17 +469,17 @@ function setOverflowMode(mode) {
   $('overflow-status').append(label, ' ' + overflowModes[mode][1]);
 }
 document.querySelectorAll('[data-overflow]').forEach(button => button.onclick = () => setOverflowMode(button.dataset.overflow));
-$('opacity-control').oninput = () => { $('opacity-sample').style.opacity = $('opacity-control').value; $('opacity-value').value = Number($('opacity-control').value).toFixed(1); };
-$('motion-card').onclick = () => { $('motion-status').textContent = 'The transform moves the card visually; neighboring layout stays in place.'; };
+if ($('opacity-control')) $('opacity-control').oninput = () => { $('opacity-sample').style.opacity = $('opacity-control').value; $('opacity-value').value = Number($('opacity-control').value).toFixed(1); };
+if ($('motion-card')) $('motion-card').onclick = () => { $('motion-status').textContent = 'The transform moves the card visually; neighboring layout stays in place.'; };
 function renderViewport() {
   const width = Number($('viewport-width').value);
   $('viewport-value').value = width + 'px';
   $('breakpoint-status').textContent = `${width}px • ${width <= 768 ? 'mobile: flex column' : 'desktop: flex row, equal cards'}`;
   fitFrame($('resize-preview'),width);
 }
-$('viewport-width').oninput = renderViewport;
+if ($('viewport-width')) $('viewport-width').oninput = renderViewport;
 document.querySelectorAll('[data-width]').forEach(button => button.onclick = () => { $('viewport-width').value = button.dataset.width; renderViewport(); });
-$('form-demo').onsubmit = event => { event.preventDefault(); $('form-status').textContent = `Thanks, ${$('practice-name').value.trim()}! Your fields passed native browser validation. This practice form does not send a message.`; };
+if ($('form-demo')) $('form-demo').onsubmit = event => { event.preventDefault(); $('form-status').textContent = `Thanks, ${$('practice-name').value.trim()}! Your fields passed native browser validation. This practice form does not send a message.`; };
 const explanations = {
   sizing: 'box-sizing: border-box includes padding and border inside the declared width.',
   box: 'padding creates inner breathing room inside the border; margin pushes outside.',
@@ -505,7 +505,11 @@ document.querySelectorAll('[data-quiz] .q-opt').forEach(button => button.onclick
   question.querySelector('.quiz-feedback').textContent = correct ? '✓ ' + explanations[question.dataset.quiz] : 'Try again. Think about ' + quizHints[question.dataset.quiz];
 });
 
-setSelectorMode('tag'); setPalette('#2563eb'); setNavbarLayer(true); setOverflowMode('visible'); renderBox(); renderFlex(); renderSw(); setBlueprint(1);
+setSelectorMode('tag'); setPalette('#2563eb'); renderBox(); renderSw();
+if ($('z-toggle')) setNavbarLayer(true);
+if ($('overflow-crop')) setOverflowMode('visible');
+if ($('flex-arena')) renderFlex();
+if ($('bp-source')) setBlueprint(1);
 const initialSlide = slides.findIndex(slide => '#' + slide.id === location.hash);
 if (initialSlide > 0) go(initialSlide,slides[initialSlide].id !== 'roadmap'); else updateUI();
 syncFullscreen();
