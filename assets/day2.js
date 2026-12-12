@@ -213,7 +213,7 @@ document.addEventListener('keydown', event => {
     const tab = event.key === 'Home' ? 1 : event.key === 'End' ? 3 : (currentBp - 1 + (event.key === 'ArrowRight' ? 1 : 2)) % 3 + 1;
     setBlueprint(tab); $('bp-' + tab).focus(); return;
   }
-  if (target.closest('pre,.scroll-demo,#overflow-crop') && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key)) return;
+  if (target.closest('pre,.scroll-demo') && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key)) return;
   if ((event.key === ' ' || event.key === 'Enter') && target.closest('button, a')) return;
   if ([' ', 'PageDown', 'ArrowRight'].includes(event.key)) { event.preventDefault(); next(); }
   else if (['PageUp', 'ArrowLeft'].includes(event.key)) { event.preventDefault(); prev(); }
@@ -229,7 +229,7 @@ document.addEventListener('keydown', event => {
 
 let touchStart;
 document.addEventListener('touchstart', event => {
-  if (event.target.closest('input,select,button,a,pre,iframe,#overview,#notes-drawer,.scroll-demo,#overflow-crop')) { touchStart = null; return; }
+  if (event.target.closest('input,select,button,a,pre,iframe,#overview,#notes-drawer,.scroll-demo')) { touchStart = null; return; }
   const touch = event.changedTouches[0]; touchStart = {x:touch.clientX,y:touch.clientY};
 }, {passive:true});
 document.addEventListener('touchend', event => {
@@ -456,25 +456,6 @@ function setNavbarLayer(inFront) {
   $('scroll-demo').scrollTop = $('scroll-layer').offsetTop - $('scroll-header').offsetHeight / 2;
 }
 $('z-toggle').onclick = () => setNavbarLayer($('z-toggle').getAttribute('aria-pressed') !== 'true');
-const overflowModes = {
-  visible: ['visible (default):', 'Extra image and text spill outside the card border.'],
-  hidden: ['hidden:', 'Extra content is clipped. The image follows the rounded corners.'],
-  auto: ['auto:', 'Scroll inside the card to see the extra image and text.']
-};
-function setOverflowMode(mode) {
-  const card = $('overflow-crop');
-  card.style.overflow = mode;
-  card.tabIndex = mode === 'auto' ? 0 : -1;
-  card.scrollTop = 0; card.scrollLeft = 0;
-  document.querySelectorAll('[data-overflow]').forEach(button => {
-    const active = button.dataset.overflow === mode;
-    button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active));
-  });
-  $('overflow-status').replaceChildren();
-  const label = document.createElement('strong'); label.textContent = overflowModes[mode][0];
-  $('overflow-status').append(label, ' ' + overflowModes[mode][1]);
-}
-document.querySelectorAll('[data-overflow]').forEach(button => button.onclick = () => setOverflowMode(button.dataset.overflow));
 $('opacity-control').oninput = () => { $('opacity-sample').style.opacity = $('opacity-control').value; $('opacity-value').value = Number($('opacity-control').value).toFixed(1); };
 $('motion-card').onclick = () => { $('motion-status').textContent = 'The transform moves the card visually; neighboring layout stays in place.'; };
 function renderViewport() {
@@ -511,7 +492,7 @@ document.querySelectorAll('[data-quiz] .q-opt').forEach(button => button.onclick
   question.querySelector('.quiz-feedback').textContent = correct ? '✓ ' + explanations[question.dataset.quiz] : 'Try again. Think about ' + quizHints[question.dataset.quiz];
 });
 
-setSelectorMode('tag'); setPalette('#2563eb'); setNavbarLayer(true); setOverflowMode('visible'); renderBox(); renderFlex(); renderSw(); setBlueprint(1);
+setSelectorMode('tag'); setPalette('#2563eb'); setNavbarLayer(true); renderBox(); renderFlex(); renderSw(); setBlueprint(1);
 const initialSlide = slides.findIndex(slide => '#' + slide.id === location.hash);
 if (initialSlide > 0) go(initialSlide,slides[initialSlide].id !== 'roadmap'); else updateUI();
 syncFullscreen();
