@@ -70,6 +70,12 @@ slides.forEach((slide, i) => {
   slide.setAttribute('role', 'group');
   slide.setAttribute('aria-roledescription', 'slide');
   slide.setAttribute('aria-label', `${i + 1} / ${slides.length} — ${slide.dataset.title}`);
+  if (i === 0 || slide.dataset.group !== slides[i - 1].dataset.group) {
+    const heading = document.createElement('h3');
+    heading.className = 'ov-group-title';
+    heading.textContent = slide.dataset.group;
+    $('ov-grid').appendChild(heading);
+  }
   const item = document.createElement('button');
   item.type = 'button';
   item.className = 'ov-item';
@@ -96,7 +102,7 @@ function updateUI() {
   $('ct').textContent = `${idx + 1} / ${slides.length}`;
   $('prog').style.width = `${(idx + 1) / slides.length * 100}%`;
   $('notes-text').textContent = slides[idx].dataset.note;
-  [...$('ov-grid').children].forEach((item, i) => {
+  [...$('ov-grid').querySelectorAll('.ov-item')].forEach((item, i) => {
     item.classList.toggle('cur', i === idx);
     if (i === idx) item.setAttribute('aria-current', 'true'); else item.removeAttribute('aria-current');
   });
